@@ -1,0 +1,1914 @@
+\documentclass[11pt,reqno]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,array,enumitem}
+\usepackage[a4paper,textwidth=156mm,textheight=243mm,centering,headsep=14pt]{geometry}
+\usepackage[final,protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,unicode]{hyperref}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.28em,
+                    topsep=4pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lean}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\1}{\mathbf 1}
+\hypersetup{
+  pdftitle={Sharp Wasserstein-Zolotarev inequalities on the line},
+  pdfauthor={Zhijun Yin},
+  pdfsubject={Probability metrics and higher convex orders},
+  pdfkeywords={Wasserstein distance, Zolotarev distance, sharp constant,
+    convex order, quadrature, Chebyshev polynomial}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\zetas}{\zeta_k^{(s)}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\E}{\mathbb E}
+\title[Sharp Wasserstein--Zolotarev inequalities]{Sharp Wasserstein--Zolotarev inequalities on the line}
+\author{Zhijun Yin}
+\date{December 26, 2026}
+\subjclass[2020]{Primary 60E15. Secondary 60E05, 41A44, 49Q22}
+\keywords{Wasserstein distance, Zolotarev distance, sharp constant, higher convex order,
+  quadrature, Chebyshev polynomial}
+
+\begin{document}
+\begin{abstract}
+We determine the best constant in $W_r^r\le K_r\zeta_r$ on the
+real line for every integer $r\ge2$ and every real $1<r\le3$.
+For integer orders it is $4^{r-1}(r-1)!$. For $1<r\le3$
+Rio's constants are sharp and we give a quantitative remainder.
+Equality in the unrestricted comparison requires identical laws.
+In order two we express the test distance as a maximum involving
+three squared Wasserstein distances. We find its minimum and
+supremum for prescribed variances and transport cost.
+Under the $k$-convex order the best constant is
+$k!\binom{k-1}{\lfloor(k-1)/2\rfloor}^2$, with a further
+improvement for downward quantile displacements when $k$ is odd.
+For Bobkov's modified distance on an interval of length $D$,
+the unrestricted integer constant first becomes valid without
+matching moments at the scale
+$D\tan(\pi/(2k))\sin(\lfloor k/2\rfloor\pi/k)/2$.
+We determine the constant at every scale for $k=2,3$
+and its small-scale equivalent in all orders.
+The main tools are interpolation on intervals of transport,
+sharpness examples built from finite differences, and a
+characterization by tests constant on each exterior half-line.
+\end{abstract}
+\maketitle
+
+\section{The constants}\label{sec:results}
+
+Fix an integer $k=m+1\ge2$. Let $\mu$ and $\nu$ be Borel probability
+measures on $\R$ with finite absolute moments of order $k$. Write
+$\Delta f=\int f\dd\nu-\int f\dd\mu$, $p_j(z)=z^j$ and
+\[
+ \T_k=\{f\in C^m(\R):\Lip(f^{(m)})\le1\}.
+\]
+The two quantities to be compared are
+\[
+ W_k^k=\inf_{\pi}\int_{\R^2}|v-u|^k\dd\pi(u,v),
+ \qquad
+ \zeta_k=\sup_{f\in\T_k}|\Delta f|,
+\]
+where $\pi$ ranges over couplings of $\mu$ and $\nu$ in that order.
+We suppress the arguments $(\mu,\nu)$ when convenient. The ideal
+distance $\zeta_k$ is finite precisely when $\Delta p_j=0$ for
+$1\le j\le m$. Indeed, $\T_k$ contains every polynomial of degree at
+most $m$, and Taylor subtraction at zero leaves a remainder bounded
+by $|z|^k/k!$. Put
+\[
+ K_k=4^m m!.
+\]
+
+\begin{theorem}\label{thm:ideal}
+If the moments through order $m$ agree, then
+\begin{equation}\label{eq:ideal}
+ W_k^k\le K_k\zeta_k .
+\end{equation}
+The constant is optimal even for empirical laws of equal sample size
+supported in any prescribed interval of positive length. Equality
+holds only for $\mu=\nu$.
+\end{theorem}
+
+Rio \cite[Theorem~3.1 and Proposition~3.1]{Rio} proved an inequality
+of this form for every real order greater than one. His bounds give
+$4$ and $32$ in orders two and three. Bo{\l}botowski and
+Bouchitt\'e \cite[Theorem~3.1]{BB} proved optimality and nonattainment
+in order two. Theorem~\ref{thm:ideal} gives optimality and nonattainment
+also in order three. From order four on, the constant improves the
+bound of \cite[Proposition~3.1]{Rio}. Indeed, that bound exceeds
+$E_m=\sqrt{\pi m}(\pi m/\sqrt{\mathrm e})^m$.
+We have $E_3>384$ and $E_{m+1}/E_m>4(m+1)$ for $m\ge3$,
+since $\pi(1+1/m)^m\ge64\pi/27>4\sqrt{\mathrm e}$.
+
+\subsection{Real orders up to three}
+Let $1<r\le3$ and write $r=j+\alpha$ with $j\in\{1,2\}$ and
+$0<\alpha\le1$. Use $r$ in place of $k$ in the definition of
+the cost and in the absolute moment assumption. In $\zeta_r$ use
+the class
+\[
+ \T_r=\{f\in C^j(\R): |f^{(j)}(t)-f^{(j)}(z)|\le |t-z|^\alpha
+      \text{ for all }t,z\in\R\}.
+\]
+At $r=2,3$ this agrees with the earlier convention. Let $x,y$
+denote increasing quantile functions of $\mu,\nu$ on $(0,1)$,
+allowing flat pieces. Use $\E$ for integration in the common rank.
+Set
+\begin{equation}\label{eq:realk}
+ K_r=
+ \begin{cases}
+  2r & 1<r\le2,\\
+  (r-1)2^{r+1} & 2<r\le3.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:real}
+Suppose the moments through order $j$ agree. Then $K_r$ is the
+best constant in $W_r^r\le K_r\zeta_r$, even for empirical laws
+of equal sample size in any interval of positive length.
+More precisely, for a nondecreasing $\theta:\R\to[0,1]$ and
+$c\in\R$, put
+\[
+ A=\E\big[|y-x|^{r-1}|\theta(y)-\theta(x)|\big],\qquad
+ M_c=\E\big[|\theta(x)-c|^r+|\theta(y)-c|^r\big].
+\]
+Set $d_r=2^{\alpha-1}/r$ for $j=1$ and
+$d_r=2^{\alpha-1}/(r(r-1))$ for $j=2$.
+If $R_c=K_r d_r M_c>0$, then
+\begin{equation}\label{eq:real}
+ W_r^r+(r-1)A\left(\frac{A}{R_c}\right)^{1/(r-1)}
+ \le K_r\zeta_r .
+\end{equation}
+For $r=2$, the sharper estimate
+\begin{equation}\label{eq:quaddef}
+ W_2^2+\frac{A^2}{\operatorname{Var}(\theta(x)+\theta(y))}
+ \le 4\zeta_2
+\end{equation}
+holds, with the fraction taken to be zero if the variance vanishes.
+In all cases $W_r^r<K_r\zeta_r$ for distinct laws.
+\end{theorem}
+
+Rio \cite[Theorem~3.1]{Rio} gives the upper bounds
+\eqref{eq:realk}. We prove sharpness on the two open ranges by
+repeating a short pattern of atoms and estimating the two ends of
+the resulting array. In particular the optimal constant jumps from
+$4$ to a right limit of $8$ at order two, where the number of
+required matching moments changes.
+
+For $\theta=\1_{(t,\infty)}$ the quantity $A$ counts only moves
+across $t$, weighted by their length to the power $r-1$.
+If the laws are supported in an interval of length $D>0$, taking
+$\theta$ affine from zero to one on this interval gives
+$A=W_r^r/D$. With $c=1/2$, one may replace $R_c$ in
+\eqref{eq:real} by the upper bound $2^{1-r}K_r d_r$.
+It equals $1$ for $1<r\le2$ and $2^{r-1}/r$ for $2<r\le3$.
+If $M_c=0$ then $A=0$ and the usual comparison applies.
+
+\subsection{The quadratic case}
+The next two results concern equal-mean laws with finite second
+moments. We write $\mathcal P_2(\R)$ for the set of all Borel
+probability measures on the line with finite second moment.
+
+\begin{theorem}\label{thm:quadid}
+For $\mu,\nu\in\mathcal P_2(\R)$ of equal mean,
+\begin{equation}\label{eq:quadid}
+ 4\zeta_2(\mu,\nu)=\max_{\rho,\sigma\in\mathcal P_2(\R)}
+ \big\{W_2^2(\rho,\sigma)-2W_2^2(\mu,\rho)-2W_2^2(\nu,\sigma)\big\}.
+\end{equation}
+\end{theorem}
+
+A common translation preserves both distances. Subtract the
+common mean and put $V=\E x^2$,
+$U=\E y^2$, $S=V+U$ and $h=\E(xy)=(S-W_2^2)/2$. In particular,
+specifying $V,U,h$ amounts to specifying both variances and the
+transport cost.
+
+\begin{theorem}\label{thm:envelopes}
+Let $V,U>0$ and $0<h<\sqrt{VU}$. Among all such pairs of laws,
+the minimum and the supremum of $\zeta_2$ are respectively
+\begin{equation}\label{eq:envelopes}
+ L=
+ \begin{cases}
+ \displaystyle\frac{(S-2h)VU}{VU-h^2}-\frac S2 & h<\min(V,U),\\[5pt]
+ \displaystyle\frac{|V-U|}{2} & h\ge\min(V,U),
+ \end{cases}
+ \qquad
+ B=\frac12\sqrt{S^2-4h^2}.
+\end{equation}
+Two-point laws attain $L$. The upper inequality is strict, and
+pairs of laws with at most three atoms each approach $B$ with all
+three data fixed. At $h=\sqrt{VU}$ the only value is $|V-U|/2$,
+including when a variance vanishes.
+\end{theorem}
+
+Bo{\l}botowski and Bouchitt\'e \cite[Theorems~3.1 and 4.1]{BB}
+proved the sharp lower bound $W_2^2/4$ and the sharp upper bound
+$(\sqrt V+\sqrt U)W_2/2$ for prescribed variances.
+Fixing $W_2$ as well gives the two envelopes in
+\eqref{eq:envelopes}. The upper one is $B=W_2\sqrt{S+2h}/2$,
+which is strictly smaller when $h<\sqrt{VU}$.
+For example, when $V=U>0$ and $w=W_2^2>0$
+they read
+\[
+ \frac{Vw}{4V-w}\le\zeta_2<\frac{\sqrt{w(4V-w)}}{2}.
+\]
+The lower example in this case is the pair in
+\cite[Example~3.2]{BB}. The proof of \eqref{eq:quadid} interpolates
+the derivative of a test at the midpoints of the increasing coupling.
+
+\subsection{Higher convex orders}
+There is a different constant when all the truncated moments point
+in the same direction. Return to $k=m+1$ and write
+\[
+ H(t)=\Delta\big[(\,\cdot\,-t)_+^m\big],
+ \qquad
+ A_m=\binom{m}{\lfloor m/2\rfloor}^{\!2},
+ \qquad
+ B_m=
+ \begin{cases}
+ A_m & m\text{ odd},\\[2pt]
+ \dfrac{m}{m+2}A_m & m\text{ even}.
+ \end{cases}
+\]
+We use $\mu\preceq_k\nu$ for the $k$-convex order, in its
+truncated-moment formulation \cite[Theorem~3.2]{DLS}. Thus the moments
+through order $m$ agree and $H\ge0$ everywhere. In this case
+$k!\zeta_k=\Delta p_k$ \cite[Theorem~4]{BV}. We recall the short
+argument in Section~\ref{sec:duality}.
+
+\begin{theorem}\label{thm:order}
+If $\mu\preceq_k\nu$, then
+\begin{equation}\label{eq:direction}
+ \int_0^1\left\{
+  \frac{(y-x)_+^k}{A_m}+\frac{(x-y)_+^k}{B_m}
+ \right\}\dd u \le \Delta p_k .
+\end{equation}
+Neither denominator can be decreased, even if the other term is
+deleted. In particular,
+\begin{equation}\label{eq:symmetric}
+ W_k^k\le A_m\Delta p_k
+\end{equation}
+with best possible constant. These optimality statements hold already
+for equal-size empirical laws in any interval of positive length.
+For $k\ge3$ both inequalities are strict if $\mu\ne\nu$.
+\end{theorem}
+
+For example, in order three the denominators are $4$ and $2$.
+In order two both are $1$. The bound then follows from the existence
+of a martingale coupling \cite[Theorem~8]{Strassen}, whose
+quadratic cost is $\Delta p_2$.
+Equality holds for $\mu=\delta_0$ and
+$\nu=(\delta_{-1}+\delta_1)/2$. Taking instead a centered two-point
+law $\nu$ with mass $p$ at $1$ and letting $p\downarrow0$ gives
+upward sharpness. Reflection gives downward sharpness.
+
+\subsection{A scale for bounded derivatives}
+For $s>0$ define
+\begin{equation}\label{eq:modified}
+ \T_k(s)=\{f\in\T_k:\|f^{(j)}\|_\infty\le s^{k-j}
+                    \text{ for }1\le j\le m\},
+ \qquad
+ \zetas=\sup_{f\in\T_k(s)}|\Delta f|.
+\end{equation}
+The derivative bounds hold on all of $\R$. Bobkov
+\cite[Definition~1.1 and Theorem~1.3]{Bobkov} introduced this
+modification and proved that $W_k^k\le 2(8k)^k\zeta_k^{(D)}$ on an
+interval of length $D$. Here the two laws need not have common
+moments. See also Bobkov and Ledoux \cite[Section~4]{BL} for a
+bound at a fixed derivative scale with the dependence on the support
+length explicit up to an order-dependent factor.
+
+Let $C_k(D,s)$ be the least constant in $W_k^k\le C\zetas$ for laws
+supported on a fixed closed interval of length $D>0$. It depends
+only on $s/D$ by translation and dilation. It is finite, since scaling
+a test at $D$ by $\min(1,s/D)^m$ makes it admissible at $s$.
+Define
+\[
+ \rho_k=\frac12\tan\frac{\pi}{2k}
+                    \sin\frac{\lfloor k/2\rfloor\pi}{k}.
+\]
+
+\begin{theorem}\label{thm:critical}
+For all $D,s>0$,
+\begin{equation}\label{eq:critical}
+ C_k(D,s)=K_k \quad\Longleftrightarrow\quad s\ge\rho_k D .
+\end{equation}
+Below this threshold $C_k(D,s)>K_k$.
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+At every positive scale,
+\begin{align}
+ C_2(D,s)&=\frac{D^2}{a(D-a)}, & a&=\min(s,D/2),\label{eq:two}\\
+ C_3(D,s)&=\frac{D^3}{b^2(D-2b)}, & b&=\min(s,D/4).\label{eq:three}
+\end{align}
+\end{theorem}
+
+Thus $\rho_2=1/2$, $\rho_3=1/4$ and $\rho_k\sim\pi/(4k)$.
+For $k\ge4$ we give bounds below the threshold and determine
+the leading term as $s/D$ tends to zero.
+
+\begin{theorem}\label{thm:shape}
+Let $D>0$ and $k=m+1\ge2$.
+\begin{enumerate}
+\item For every $s>0$ and distinct laws supported in an interval
+of length $D$,
+\begin{equation}\label{eq:strictbest}
+ W_k^k<C_k(D,s)\zetas .
+\end{equation}
+\item The reciprocal $1/C_k(D,s)$ is a concave function of $s^m$.
+The coefficient $C_k(D,s)$ decreases strictly on $(0,\rho_kD]$.
+\item If $0<2ms<D$, then
+\begin{equation}\label{eq:bounds}
+ \frac{D^k}{s^m(D-s)}
+ \le C_k(D,s)\le
+ \frac{D^k}{s^m(D-2ms)} .
+\end{equation}
+In particular $C_k(D,s)\sim(D/s)^m$ as $s/D\downarrow0$.
+\end{enumerate}
+\end{theorem}
+
+A set $\Gamma\subset[0,D]^2$ is \emph{monotone} if
+$(u-u')(v-v')\ge0$ for any two of its points $(u,v),(u',v')$.
+We allow arbitrary multiplicity of either coordinate. The key
+to strictness is a dual characterization with the same constant.
+
+\begin{theorem}\label{thm:dual}
+Let $D,s,C>0$. The comparison $W_k^k\le C\zetas$ holds on
+$[0,D]$, equivalently $C\ge C_k(D,s)$, if and only if for every
+monotone $\Gamma\subset[0,D]^2$ there exists $f\in\T_k(s)$,
+constant on each of $(-\infty,0]$ and $[D,\infty)$, such that
+\begin{equation}\label{eq:each}
+ f(v)-f(u)\ge C^{-1}|v-u|^k\qquad ((u,v)\in\Gamma).
+\end{equation}
+\end{theorem}
+
+The same $f$ works at every point of the chosen relation. Allowing
+$f$ to depend on $\Gamma$ is essential, since $(0,D)$ and $(D,0)$
+separately give opposite requirements. Even a relation with one
+point gives useful necessary conditions because all the
+positive-order derivatives through $m$ vanish at the two ends.
+
+\subsection{Proof strategy}
+For sorted samples, the convex hulls of maximal runs of moves
+in one direction have disjoint interiors. On each such interval all other
+parts contribute to $H$ only through a polynomial of degree less
+than $m$. We interpolate at the zeros of a Chebyshev polynomial
+to control $\int|H|$. Under a sign constraint we use a positive
+quadrature rule whose nodes depend on the direction of transport.
+This proves both upper bounds locally, without matched moments.
+We then prescribe the polynomial on a gap between two clusters
+of atoms to prove sharpness. The analysis of equality rests on
+the cost of extending a single interval of displacement.
+
+For real orders up to three we use the velocity profiles of Rio
+on a perturbed sample. A bounded increasing perturbation stretches
+the moving intervals to first order. Evaluating the resulting
+tests at the original sample costs only a higher-order error.
+
+For the modified distance, separation of finite systems of
+increment constraints gives Theorem~\ref{thm:dual}. We use extra
+pairs near the endpoints to obtain the flat ends. The test forced
+by the pair $(0,D)$ at the critical scale is the integral of a
+perfect B-spline. A trigonometric estimate shows that its $m$th
+derivative determines the scale required for all its derivatives.
+
+\section{Quantile and integral formulas}\label{sec:duality}
+
+We record the normalizations that enter the proof. Expectations
+involving $x,y$ are with respect to a single uniform rank $u\in(0,1)$.
+
+\begin{lemma}\label{lem:quantile}
+For every pair of laws as above,
+\begin{equation}\label{eq:quantile}
+ W_k^k=\E|y-x|^k.
+\end{equation}
+If their moments through order $m$ agree, then $H$ is integrable and
+\begin{equation}\label{eq:area}
+ \Delta p_k=k\int_\R H(t)\dd t,
+ \qquad
+ m!\zeta_k=\int_\R |H(t)|\dd t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a coupling $(X,Y)$, use
+\[
+ (Y-X)_+^k=k\int_\R\1_{\{X<t\}}(Y-t)_+^m\dd t.
+\]
+Write the second factor as an integral of its upper level indicators.
+For each level, the probability of the intersection with $\{X<t\}$
+is at least the sum of the two marginal probabilities minus one,
+or zero if this is negative. The increasing coupling attains this
+minimum since the two sets of ranks are an initial and a final
+interval. The same reasoning with the variables exchanged proves
+\eqref{eq:quantile}. It applies to every real $r>1$ on replacing
+$k,m$ by $r,r-1$ in the layer integral.
+
+Put
+\[
+ G(z,t)=(z-t)_+^m-\1_{\{t\le0\}}(z-t)^m .
+\]
+The kernel is supported between $0$ and $z$ as a function of $t$,
+with integral $z^k/k$ and absolute integral $|z|^k/k$. Moment
+matching gives $\Delta G(\cdot,t)=H(t)$. Fubini's theorem proves
+integrability and the first identity in \eqref{eq:area}.
+For $f\in\T_k$, its $m$th derivative is locally absolutely continuous.
+Writing $g$ for its almost everywhere derivative, Taylor's formula
+gives
+\begin{equation}\label{eq:Taylor}
+ f(z)=\sum_{j=0}^m f^{(j)}(0)\frac{z^j}{j!}
+          +\frac1{m!}\int_\R G(z,t)g(t)\dd t .
+\end{equation}
+Here $|g|\le1$ almost everywhere. Conversely, for any such measurable
+$g$ the integral term is a $k$-fold primitive based at zero and belongs
+to $\T_k$. Hence $m!\Delta f=\int Hg$, and $g=\sgn H$ attains
+the second identity.
+\end{proof}
+
+\section{Two polynomial minima}\label{sec:poly}
+
+The following two interpolation bounds will be applied on intervals
+of different lengths. We give their unit-interval versions.
+Write $\mathcal P_j$ for polynomials of degree at most $j$.
+
+\subsection{The absolute minimum}
+Let $U_m$ be the Chebyshev polynomial of the second kind. Set
+\[
+ \Pi(u)=4^{-m}U_m(2u-1),\qquad h(u)=\sgn\Pi(u).
+\]
+The polynomial $\Pi$ is monic. We recall the classical minimum
+of Korkine and Zolotareff \cite{KZ}, together with its interpolation
+consequence.
+
+\begin{lemma}\label{lem:abs}
+The function $h$ annihilates $\mathcal P_{m-1}$ under integration
+on $[0,1]$, and
+\begin{equation}\label{eq:mono}
+ \min_{Q\in\mathcal P_{m-1}}\int_0^1|u^m-Q(u)|\dd u
+ =\int_0^1|\Pi(u)|\dd u=4^{-m}.
+\end{equation}
+If $F\in C^{m-1}[0,1]$ has nondecreasing $(m-1)$st derivative and
+$Q\in\mathcal P_{m-1}$ interpolates $F$ at the $m$ roots of $\Pi$,
+then $h(F-Q)=|F-Q|$.
+\end{lemma}
+
+\begin{proof}
+Substitute $u=(1+\cos v)/2$ and use
+$U_j(\cos v)\sin v=\sin((j+1)v)$. Orthogonality reduces to
+\[
+ \int_0^\pi\sgn(\sin(kv))\sin(\ell v)\dd v=0
+ \qquad(1\le\ell<k).
+\]
+Indeed, the integrand is even on $[-\pi,\pi]$ and the first
+factor has period $2\pi/k$. Summing the translates of the second
+factor gives zero. The same substitution gives
+$\int_0^1|\Pi|=4^{-m}\int_0^\pi|\sin(kv)|\dd v/2=4^{-m}$.
+Integrating $h(u)(u^m-Q(u))$ proves minimality.
+
+If $F-Q$ and $\Pi$ had opposite strict signs anywhere, then
+$F-Q+\lambda\Pi$ would have $m+1$ distinct zeros for some
+$\lambda>0$. Repeated Rolle gives two distinct zeros of its strictly
+increasing $(m-1)$st derivative, a contradiction.
+\end{proof}
+
+\subsection{The one-sided minimum}
+For a sign $\sigma\in\{-1,1\}$ choose $a,b\in\{0,1\}$ and an integer $r\ge0$
+by
+\begin{equation}\label{eq:choices}
+ m=2r+a+b,\qquad \sigma=(-1)^b .
+\end{equation}
+Take $w(u)=u^a(1-u)^b$ and let $P$ be the monic polynomial of
+degree $r$ orthogonal to $\mathcal P_{r-1}$ for the weight $w$,
+with $P=1$ if $r=0$. Define
+\[
+ R=wP^2,\qquad M=\binom mr\binom m{r+a}.
+\]
+The leading coefficient of $R$ is $\sigma$. Use as interpolation
+nodes the roots of $P$ twice each, $0$ if $a=1$, and $1$ if $b=1$.
+
+\begin{lemma}\label{lem:pos}
+There is a positive quadrature rule on the distinct nodes that is
+exact on $\mathcal P_{m-1}$. Every nonnegative polynomial $V$ on
+$[0,1]$ of degree $m$ and leading coefficient $\sigma$ satisfies
+\begin{equation}\label{eq:posmin}
+ \int_0^1 V\dd u\ge\int_0^1 R\dd u=\frac1{kM}.
+\end{equation}
+Equality forces $V$ to vanish at every node.
+If $F\in C^{m-1}[0,1]$ and $\sigma F^{(m-1)}$ is nondecreasing,
+let $Q\in\mathcal P_{m-1}$ interpolate $F$ at the nodes, matching
+also its derivative at the double nodes. Then $F-Q\ge0$ on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+The Rodrigues formula
+\[
+ wP=\frac{(-1)^r}{r!\binom mr}
+       \frac{\mathrm d^r}{\mathrm du^r}
+                   \big[u^{r+a}(1-u)^{r+b}\big]
+\]
+gives a monic $P$ after division by $w$, and integration by parts
+proves orthogonality. All $r$ roots are simple and internal, since
+otherwise the product of the linear factors at the internal sign
+changes would contradict orthogonality. Integrating by parts again,
+\[
+ \int_0^1wP^2\dd u=
+ \binom mr^{-1}\int_0^1 u^{r+a}(1-u)^{r+b}\dd u
+ =\frac{(r+a)!(r+b)!}{\binom mr (m+1)!}=\frac1{kM}.
+\]
+Integrate the Lagrange interpolant at the distinct nodes. The error
+for any polynomial in $\mathcal P_{m-1}$ is divisible by $wP$ with
+quotient of degree less than $r$, so the rule is exact. To see
+strict positivity of each weight, test the rule at an internal node
+$\xi$ on $R(u)/(u-\xi)^2$, and at an included endpoint on $R(u)/u$
+or $R(u)/(1-u)$ as appropriate. Each test is nonnegative and nonzero
+at just the selected node among the nodes. Applying the rule to
+$V-R$ proves \eqref{eq:posmin} and the assertion about equality.
+
+The Hermite conditions determine $Q$ uniquely by the count of zeros
+with multiplicity. If $F-Q<0$ somewhere, that point is off the nodes.
+Choose $\lambda>0$ making $F-Q+\lambda R$ vanish also there.
+Rolle's theorem, counting each double zero in the first step,
+gives two distinct zeros of the $(m-1)$st derivative. This contradicts
+strict increase after multiplication by $\sigma$.
+\end{proof}
+
+Under the change $t=L+du$, $d>0$, the corresponding polynomials
+are $d^m\Pi(u)$ and $d^mR(u)$. The integrals in
+\eqref{eq:mono} and \eqref{eq:posmin} thus acquire a factor $d^k$.
+
+\section{Local inequalities for transport}\label{sec:local}
+
+For a closed interval $I=[L,U]$ write $x_I=\clip_I(x)$,
+where $\clip_I(z)=\min(U,\max(L,z))$, and define $y_I$ likewise.
+Put
+\[
+ q(v,w)=\frac{(w-v)_+^k}{A_m}+\frac{(v-w)_+^k}{B_m}.
+\]
+
+\begin{proposition}\label{prop:local}
+For any $L<U$ and $Q\in\mathcal P_{m-1}$,
+\begin{align}
+ 4^{-m}\E|y_I-x_I|^k
+      &\le\int_I |H+Q|\dd t ,\label{eq:localabs}\\
+ k^{-1}\E q(x_I,y_I)
+      &\le\int_I(H+Q)\dd t\qquad\text{if }H+Q\ge0\text{ on } I .
+      \label{eq:localpos}
+\end{align}
+No matching of moments is required.
+\end{proposition}
+
+\begin{proof}
+First take samples $x_1\le\cdots\le x_n$ and
+$y_1\le\cdots\le y_n$ with equal masses $1/n$. Multiply the two
+inequalities by $n$. Clipping an entry below $L$ leaves its truncated
+power unchanged on $I$. Clipping one above $U$ changes it by a
+polynomial in $\mathcal P_{m-1}$, since the leading terms cancel.
+For the finite argument relabel the clipped entries $x_i,y_i$.
+Thus $n(H+Q)$ is the sum of
+\begin{equation}\label{eq:step}
+ f_i(t)=(y_i-t)_+^m-(x_i-t)_+^m
+\end{equation}
+and a polynomial in $\mathcal P_{m-1}$ on $I$.
+
+Discard the stationary pairs and group consecutive indices into
+maximal runs of a common sign $\delta=\sgn(y_i-x_i)$. Let $I_i$
+join $x_i$ to $y_i$, and let $J$ be the convex hull of the $I_i$
+in one run. Consecutive hulls have disjoint interiors and are
+ordered from left to right. Indeed, at a change from an upward to
+a downward displacement the two adjacent ends are $y_i\le y_{i+1}$,
+and at the other change they are $x_i\le x_{i+1}$. Terms from
+other runs restrict to polynomials in $\mathcal P_{m-1}$ on $J$.
+Hence, for some $Q_J\in\mathcal P_{m-1}$,
+\begin{equation}\label{eq:run}
+ n(H+Q)=Q_J+\sum_{i\text{ in the run}} f_i\qquad\text{on }J .
+\end{equation}
+
+On $I_i$ the polynomial $f_i$ has leading coefficient
+$\sigma=(-1)^m\delta$. Moreover,
+\[
+ \sigma f_i^{(m-1)}(t)=-m!\delta\big((y_i-t)_+-(x_i-t)_+\big)
+\]
+is nondecreasing on $\R$. For \eqref{eq:localabs} let $h_J$ be the
+rescaled $h$ of Lemma~\ref{lem:abs} and $r_i=f_i-Q_i$ the
+interpolation residual on $J$ at the rescaled Chebyshev roots.
+Then $\sigma h_Jr_i=|r_i|$ throughout $J$. Integrating
+\eqref{eq:run} after multiplication by $\sigma h_J$ gives
+\begin{equation}\label{eq:runabs}
+ n\int_J|H+Q|\dd t\ \ge\ \sum_i\int_J|r_i|\dd t
+ \ \ge\ \sum_i\int_{I_i}|r_i|\dd t
+ \ \ge\ 4^{-m}\sum_i|I_i|^k .
+\end{equation}
+Here and below sums on $J$ are over its run. The last step applies
+\eqref{eq:mono} on each individual interval.
+
+For \eqref{eq:localpos} use the nodes in Lemma~\ref{lem:pos} on $J$
+for sign $\sigma$, and the corresponding Hermite residuals $r_i$.
+All are nonnegative. The polynomial $n(H+Q)-\sum_i r_i$ has
+degree less than $m$ and is nonnegative at every node. Positive
+quadrature gives
+\begin{equation}\label{eq:runpos}
+ n\int_J(H+Q)\dd t\ \ge\ \sum_i\int_J r_i\dd t
+ \ \ge\ \sum_i\int_{I_i}r_i\dd t
+ \ \ge\ \frac1{kM}\sum_i |I_i|^k.
+\end{equation}
+For $\delta=1$ the number $M$ in \eqref{eq:choices} is $A_m$.
+For $\delta=-1$ it is $B_m$, by the ratio of consecutive binomial
+coefficients. Summing over the hulls proves both claims.
+
+For general laws we may approximate the means of
+\[
+ u\longmapsto
+ \big((y(u)-\cdot)_+^m-(x(u)-\cdot)_+^m,\,
+ |y_I(u)-x_I(u)|^k,\, q(x_I(u),y_I(u))\big)
+   \in C(I)\times\R^2
+\]
+by equal-weight samples of ranks. The map is Bochner integrable by
+continuity in the two values and the moment assumption. Its integral
+belongs to the closed convex hull of its range, and rational weights
+give equal-weight samples by repetition. Ranks may be restricted to
+any set of full measure. Sorting them orders both lists at once.
+Thus the sampled gaps $H_n$ converge uniformly on $I$ and the two
+costs converge as well. For \eqref{eq:localpos} add
+$\|H_n-H\|_{\infty,I}$ to $Q$ before passing to the limit.
+\end{proof}
+
+Take $Q=0$ and exhaust $\R$ by compact intervals. The costs are
+dominated by $|y-x|^k$ and \eqref{eq:area} applies when the moments
+match. This proves \eqref{eq:ideal} and \eqref{eq:direction}.
+Since $B_m\le A_m$, it also gives \eqref{eq:symmetric}.
+
+\section{Two clusters of atoms}\label{sec:sharp}
+
+We next show that the polynomial minima above are actual obstructions
+to smaller transport constants. For a finitely supported signed measure $\lambda$
+of mass zero set $H_\lambda(t)=\int(z-t)_+^m\dd\lambda(z)$. We will
+use its positive and negative parts without normalizing until the
+last step. All integrals of costs with respect to matched ranks
+then use Lebesgue measure on the interval of total positive mass.
+
+\begin{lemma}\label{lem:clusters}
+Let $V\in\Q[t]$ have degree $m$ and leading coefficient
+$\sigma=\pm1$. For arbitrarily large integers $N$ there are signed
+integer masses $\lambda_N$ on
+\[
+ \{-j/N:0\le j\le m\}\ \cup\
+ \{1+j/N:0\le j\le m\}
+\]
+with all moments of orders $0,\ldots,m$ zero, right cluster mass
+$(-1)^m\sigma$, and $H_{\lambda_N}=V$ on $[0,1]$.
+The functions $H_{\lambda_N}$ vanish outside $[-m/N,1+m/N]$
+and are bounded uniformly in $N$. If $V>0$ on $[0,1]$ then
+$H_{\lambda_N}\ge0$ on $\R$ for all large $N$ in this construction.
+\end{lemma}
+
+\begin{proof}
+For $Q(s)=\sum_{a=0}^m b_a s^{m-a}$ define
+\begin{equation}\label{eq:W}
+ W_j(Q,N)=\sum_{a=0}^m
+  \frac{b_a N^a}{\binom ma}[z^a]\ell_j(z),\qquad
+ \ell_j(z)=\prod_{\substack{0\le i\le m\\i\ne j}}
+                        \frac{z-i}{j-i}.
+\end{equation}
+Interpolating each $z^a$ at $0,\ldots,m$ yields
+\begin{equation}\label{eq:represent}
+ \sum_{j=0}^m W_j(Q,N)(s+j/N)^m=Q(s).
+\end{equation}
+If $Q$ is rational and $b_0$ integral, a fixed divisibility condition
+on $N$ makes every weight integral, since $\ell_j(0)=\1_{\{j=0\}}$.
+
+Use weights $W_j(V(1-\cdot),N)$ on the right and
+$(-1)^{m+1}W_j(V,N)$ on the left. Their contributions to
+$\int(z-t)^m\dd\lambda_N(z)$ are respectively $V(t)$ and $-V(t)$.
+This proves the moment assertions by coefficient comparison.
+The right mass is the leading coefficient of $V(1-s)$.
+Only the right cluster contributes to the truncated power on
+$[0,1]$. For $0\le u\le m$ the values at $1+u/N$ and $-u/N$ are
+both of the form
+\begin{equation}\label{eq:collar}
+ N^{-m}\sum_{j=0}^m W_j(Q,N)(j-u)_+^m
+\end{equation}
+with $Q=V(1-\cdot)$ and $Q=V$, respectively. On the left this
+follows by subtracting the full polynomial. The bound and the support
+assertion follow at once.
+
+For positivity observe that \eqref{eq:collar} converges uniformly to
+\[
+ \frac{Q(0)}{m!} D_m(-u),\qquad
+ D_m(v)=\sum_{j=0}^m(-1)^{m-j}\binom mj(v+j)_+^m .
+\]
+Indeed, $[z^m]\ell_j=(-1)^{m-j}\binom mj/m!$.
+The function $D_1$ is nondecreasing and
+$D_m'(v)=m(D_{m-1}(v+1)-D_{m-1}(v))$ for $m\ge2$, so all
+$D_m$ are nondecreasing. As $D_m(1-m)=1$, the limit is bounded
+away from zero on $0\le u\le m-1$ if $Q(0)>0$. On the last
+unit interval only $j=m$ can contribute, and its weight is
+eventually positive.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorems~\ref{thm:ideal} and~\ref{thm:order}]
+Split $\lambda_N$ into positive and negative parts of common mass
+$M_N$, taking $\nu_N$ from the positive and $\mu_N$ from the negative
+part by division by $M_N$. A net unit of mass in the right cluster
+forces at least one unit before normalization to cross the gap of
+length one, in direction $\delta=(-1)^m\sigma$. In particular,
+\[
+ M_N\E\big[(\delta(y-x))_+^k\big]\ge1 .
+\]
+For $V=\Pi$, which has rational coefficients, we have
+$m!M_N\zeta_k=\int|H_{\lambda_N}|\to4^{-m}$.
+This proves sharpness in \eqref{eq:ideal}.
+
+To prescribe either direction, take $\sigma=(-1)^m\delta$ and
+$V=R+\eta$ with $R$ from Lemma~\ref{lem:pos} and a positive rational
+$\eta$. The Rodrigues formula gives rational coefficients. For large
+$N$ the laws are ordered and
+\[
+ M_N\Delta p_k=k\int H_{\lambda_N}
+       \longrightarrow M^{-1}+k\eta .
+\]
+Let $\eta$ decrease to zero. This proves separate sharpness of the two
+denominators, and the upward direction gives sharpness in
+\eqref{eq:symmetric}. Common positive affine changes of variable
+preserve all ratios, by moment matching and \eqref{eq:area}. The
+integer masses give equal-size empirical samples.
+\end{proof}
+
+\section{Equality on the line}\label{sec:strict}
+
+We prove strictness for arbitrary laws. In this section use either
+of the following pairs of functions, under the assumptions in the last column.
+\[
+\begin{array}{ccl}
+ \chi(v,w)=4^{-m}|w-v|^k,& \Phi=|H|, &m\ge1,\\[2pt]
+ \chi(v,w)=q(v,w)/k,& \Phi=H, &m\ge2,\quad H\ge0.
+\end{array}
+\]
+Assume throughout that the moments match through order $m$.
+Proposition~\ref{prop:local} gives
+$\E\chi(x_I,y_I)\le\int_I\Phi$ on every interval, allowing
+infinite ends by limits. Call $t$ a \emph{cut} if the probability
+that $t$ lies strictly between $x$ and $y$ is zero. The cuts form
+a closed set, since any point crossed with positive probability is
+inside a rational interval spanned with positive probability.
+
+\begin{lemma}\label{lem:cut}
+If $\E\chi(x,y)=\int_\R\Phi$, almost every moving pair has both
+endpoints in the set of cuts.
+\end{lemma}
+
+\begin{proof}
+Fix $a<b$ such that $[a,b]$ is contained in the interval joining
+$x$ and $y$ with positive probability. Put
+\[
+ c=\frac1{(4^m+k)(A_m+1)},\qquad
+ l(t)=\max(0,\min(t-a,b-t)).
+\]
+For the pair $v,w$ write $d=|w-v|$ and set
+\[
+ e(v,w)=\min\{cd/8,\max(l(v),l(w))\}.
+\]
+On any compact interval $I$ containing $[a,b]$ we claim
+\begin{equation}\label{eq:gain}
+ \E\big[\chi(x_I,y_I)+c|y_I-x_I|^m e(x_I,y_I)\big]
+      \le\int_I\Phi .
+\end{equation}
+
+Consider first a sorted sample with a pair spanning $[a,b]$.
+In the finite proof of Proposition~\ref{prop:local}, if a moving
+pair has an endpoint in $(a,b)$ it lies in the same run as that
+spanning pair, since the hulls have disjoint interiors. Thus its
+individual interval can be extended on one side by $e=e(v,w)$
+inside its hull $J$. We can improve the last bound for this pair in
+\eqref{eq:runabs} or \eqref{eq:runpos}. In fact, the residual $r_i$
+is a polynomial on its own interval. Continuing this polynomial to
+the added strip changes the actual residual there by at most $e^m$,
+as is seen from the two truncated powers in \eqref{eq:step}.
+
+In the absolute case, apply the monic bound on the enlarged interval
+and allow an integral error $e^{m+1}$. In the ordered case, add
+$e^m$ to the continued polynomial to ensure nonnegativity and allow
+an error $2(d+e)e^m$. Both errors are at most $cd^m e$ by
+$e\le cd/8$, using $m\ge2$ in the second case. Each original bound
+has the form $\gamma d^k$ with $\gamma\ge c$. Since
+$(d+e)^k\ge d^k+2d^m e$, the net improvement is at least
+$cd^m e$. This argument works with the same additive polynomial
+as in Proposition~\ref{prop:local}.
+
+In the sampling argument include the additional continuous cost
+on clipped pairs and the indicator that a pair spans $[a,b]$.
+The latter has positive limiting mean, so a spanning pair occurs
+in each sufficiently close approximation. This proves
+\eqref{eq:gain}. Exhaustion and dominated convergence, using
+$c d^m e\le d^k$, show that under equality no moving endpoint
+lies in $(a,b)$ except on a null set. Intersect the resulting
+full-measure sets over all such rational $a,b$. The union of these
+open intervals is exactly the complement of the cuts.
+\end{proof}
+
+\begin{lemma}\label{lem:component}
+Under the equality hypothesis of Lemma~\ref{lem:cut}, almost every
+moving pair has as its two endpoints the boundary points $L,U$ of
+a bounded component of the complement of the cuts. On each such component there is a mass
+$p>0$ of identical moves, with direction $\delta$, and
+\[
+ H=pV\quad\text{on }[L,U],
+ \qquad [t^m]V=(-1)^m\delta,\quad\deg V=m .
+\]
+The polynomial $V$ attains the corresponding minimum of
+Lemma~\ref{lem:abs} or~\ref{lem:pos} after rescaling to $[L,U]$.
+\end{lemma}
+
+\begin{proof}
+Almost surely no cut lies in the open interval between $x$ and $y$.
+Indeed, it suffices to exclude crossings of a countable dense
+subset of the closed set of cuts. Lemma~\ref{lem:cut} gives the
+assertion about components. Each component contains a point crossed
+with positive probability, so it carries positive mass. The direction
+is unique because $x$ and $y$ are both nondecreasing.
+
+For $t\in[L,U]$ all stationary pairs cancel. Moves on the left
+contribute zero and moves on the right contribute polynomials in
+$\mathcal P_{m-1}$ with integrable coefficients. The $p$ units
+of mass crossing the interval contribute $p\delta(U-t)^m$.
+This gives $V$. Finally, cutting at $L$ and $U$ divides the cost
+additively into the three clipped costs, since almost surely no
+move crosses either cut strictly. The three local inequalities
+must all be equalities. For the middle one, cancel $p$ to obtain
+exactly the claimed polynomial minimum.
+\end{proof}
+
+\begin{proof}[Strictness in Theorem~\ref{thm:order}]
+Suppose there is equality in \eqref{eq:direction} and $m\ge2$.
+A downward move would give $\sigma=(-1)^{m+1}$. For this sign at
+least one endpoint is a node in \eqref{eq:choices}. On the
+corresponding component, equality forces $V$ to vanish at every
+node. Interior zeros have multiplicity at least two. Also $H$ is
+nonnegative on the whole line and is $C^1$ by differentiation under
+the integral. Thus every included endpoint has zero derivative
+and contributes multiplicity at least two. The count exceeds $m$.
+Consequently there are almost surely no downward moves, and equality
+of means forces $x=y$ almost everywhere. Equality in
+\eqref{eq:symmetric} implies equality in \eqref{eq:direction}.
+\end{proof}
+
+\begin{proof}[Strictness in Theorem~\ref{thm:ideal}]
+Suppose there is equality and there is positive probability of
+movement. On each component described in Lemma~\ref{lem:component},
+equality in \eqref{eq:mono} forces $V$ to be the rescaled $\Pi$
+up to sign. Indeed, equality holds against the sign of that
+polynomial, so $V$ vanishes at all its sign changes. In particular
+\begin{equation}\label{eq:equalends}
+ |H(L)|=|H(U)|>0,\qquad H\text{ has a zero in }(L,U).
+\end{equation}
+The function $H$ is continuous and tends to zero at $+\infty$ by
+dominated convergence. For some $\alpha>0$ there is therefore a
+rightmost cut $t$ with $|H(t)|\ge\alpha$. Choose $b>t$ such that
+$H$ has no zeros on $[t,b]$. A second cut $z\in(t,b]$ would make
+the local inequality an equality on $[t,z]$ by additivity.
+Its integral is positive, so a moving pair lies in $[t,z]$,
+contrary to \eqref{eq:equalends}. Hence $b$ is not a cut and the
+component containing it has left end $t$. Its right end is a cut
+farther right with the same value of $|H|$, again a contradiction.
+\end{proof}
+
+\section{Real orders between one and three}\label{sec:real}
+
+Write $r=j+\alpha$ as in Theorem~\ref{thm:real}. The common
+moments through $j$ ensure that $\zeta_r$ is finite. Indeed,
+subtracting the Taylor polynomial at zero from $f\in\T_r$ leaves
+a remainder bounded by $|z|^r$, by successive integration of
+$|f^{(j)}(z)-f^{(j)}(0)|\le |z|^\alpha$.
+
+\subsection{An estimate for perturbed moves}
+We recall Rio's profiles and his comparison on nested intervals
+\cite[(3.6b), (3.6c) and the proof of (3.11)]{Rio}.
+For $d>0$ write $a_\alpha=2^{\alpha-1}$ and put
+\[
+ P_d(t)=a_\alpha\max(0,\min(t,d-t))^\alpha,\qquad
+ V_d(t)=
+ \begin{cases}
+ P_d(t) & j=1,\\
+ \displaystyle\int_0^{\max(0,\min(t,d-t))}P_{d/2}(s)\dd s & j=2.
+ \end{cases}
+\]
+For $J=[L,L+d]$ let $F_J$ have derivative $V_d(\cdot-L)$ and
+vanish at $L$. Then $F_J$ is constant on each side of $J$. Also
+\begin{equation}\label{eq:nested}
+ F_I'\le F_J'\quad(I\subset J),\qquad
+ \int_\R F_J'\dd t=\frac{d^r}{K_r}.
+\end{equation}
+Indeed the distance to the nearer end increases under inclusion,
+and $P_h(s)$ is nondecreasing in $h$. The integral of $P_d$ is
+$d^{1+\alpha}/(2(1+\alpha))$. For $j=2$ use symmetry of $P_{d/2}$
+to obtain $(d/2)\int P_{d/2}$.
+
+For $j=2$ the second derivative on $J$ consists of $P_{d/2}$ on
+the first half and its negative reflection on the second half.
+Thus in both orders $F_J^{(j)}$ is made of signed copies of $P_h$.
+Any such copies on intervals with disjoint interiors, extended by
+zero elsewhere, together have H\"older constant at most one.
+Within a single piece this follows from
+$|a^\alpha-b^\alpha|\le |a-b|^\alpha$ for $a,b\ge0$.
+Between pieces, use the distances $s,t$ to the two intervening
+ends and $a_\alpha(s^\alpha+t^\alpha)\le(s+t)^\alpha$.
+In particular signed sums of the $F_J$ over finitely many disjoint
+interiors belong to $\T_r$.
+
+The derivative of each profile also satisfies
+\begin{equation}\label{eq:profileloss}
+ 0\le F_J'(t)\le r d_r\min(t-L,L+d-t)^{r-1}\quad(t\in J).
+\end{equation}
+For $j=1$ this follows from the definition. For $j=2$ use
+$P_{d/2}(s)\le a_\alpha s^\alpha$ and integrate.
+
+Let $T:\R\to\R$ be strictly increasing. For any finite sorted
+sample form the runs of the \emph{transformed} pairs
+$(T(x_i),T(y_i))$. On each run hull $J$ use its direction
+$\delta_J$ and put $f=\sum_J\delta_J F_J$. We claim that
+\begin{equation}\label{eq:perturb}
+ \frac{|T(y_i)-T(x_i)|^r}{K_r}
+ \le f(y_i)-f(x_i)+d_r\big(|T(x_i)-x_i|^r+|T(y_i)-y_i|^r\big)
+\end{equation}
+for every pair. The assertion is immediate for stationary pairs.
+
+For a moving pair, let $v<w$ be its ordered endpoints and put
+$p=T(v)$, $q=T(w)$, $I=[p,q]\subset J$. In either direction
+the contribution from $J$ to $f(y_i)-f(x_i)$ is $F_J(w)-F_J(v)$.
+By \eqref{eq:nested} and \eqref{eq:profileloss} it is at least
+\[
+ F_I(w)-F_I(v)\ge\frac{(q-p)^r}{K_r}
+       -d_r\big((v-p)_+^r+(q-w)_+^r\big).
+\]
+Indeed the loss is the integral of $F_I'$ over the parts of $I$
+to the left of $v$ and to the right of $w$.
+The earlier hulls end at or before $p$. At any $t<p$ their total
+derivative has absolute value at most $r d_r(p-t)^{r-1}$, since
+at most one profile is active. Their total adverse contribution
+on $[v,w]$ is therefore at most $d_r(p-v)_+^r$. The later hulls
+cost at most $d_r(w-q)_+^r$ by the same argument at $q$.
+Combining the positive parts proves \eqref{eq:perturb}.
+
+\subsection{The remainder}
+Suppose first that $T$ is bounded, with values in $[-N,N]$.
+All the preceding tests are constant on each side of $[-N,N]$.
+Normalize by $f(0)=0$. The class of such tests in $\T_r$ is compact
+in the uniform norm. Indeed the positive-order derivatives through
+$j$ vanish at $\pm N$. The H\"older bound and successive integration
+give uniform bounds and equicontinuity through order $j$. Apply
+Arzel\`a--Ascoli to all these derivatives on the interval and use
+the fundamental theorem of calculus to identify the limits.
+The conditions \eqref{eq:perturb} are closed and hold simultaneously
+on each finite set of ranks. Compactness gives one test satisfying
+all of them. Integrating yields
+\begin{equation}\label{eq:mapped}
+ \E|T(y)-T(x)|^r\le K_r\big(\zeta_r+
+       d_r\E[|T(x)-x|^r+|T(y)-y|^r]\big).
+\end{equation}
+This also holds if $T(x)$ and $T(y)$ merely have finite absolute
+$r$th moments. Apply the bounded result to $T/(1+|T|/N)$, still
+strictly increasing, and use dominated convergence as $N\to\infty$.
+
+Now take $T(z)=z+\varepsilon(\theta(z)-c)$ with $\varepsilon\ge0$.
+Monotonicity gives
+$|T(y)-T(x)|=|y-x|+\varepsilon|\theta(y)-\theta(x)|$.
+The tangent inequality for the $r$th power gives
+\begin{equation}\label{eq:growth}
+ W_r^r+r\varepsilon A\le K_r\zeta_r+R_c\varepsilon^r .
+\end{equation}
+For $R_c>0$, choose $\varepsilon=(A/R_c)^{1/(r-1)}$ to obtain
+\eqref{eq:real}. A bounded strictly increasing $\theta$ makes
+$A>0$ for distinct laws, proving strictness.
+
+For $r=2$ retain the term
+$\varepsilon^2\E[(\theta(y)-\theta(x))^2]$ on the left.
+Since $K_2d_2=2$, the coefficient remaining on the right is
+$\E[(\theta(x)+\theta(y)-2c)^2]$. Choosing
+$2c=\E[\theta(x)+\theta(y)]$ makes it the variance in
+\eqref{eq:quaddef}. If this variance is zero, letting $\varepsilon$
+tend to infinity forces $A=0$. Otherwise take $\varepsilon$ equal
+to $A$ divided by that variance.
+
+\subsection{Alternating unit moves}
+It remains to prove optimality on the two open ranges. Assume
+$0<\alpha<1$. As in Section~\ref{sec:sharp}, we work with
+unnormalized masses, since both quantities scale in the same way.
+The reflection estimates below are related to periodic quadrature
+for classes with a prescribed modulus of continuity. Compare the
+periodic extremal functions of Motornyi \cite[Section~5]{Mot}.
+Here the test need not be periodic. We keep track of the two ends
+before passing to the limit.
+
+For $j=1$ and $i=0,\ldots,n-1$, move one unit from $2i$ and one
+from $2i+2$ to $2i+1$. The means agree after normalization.
+Every source is at least one unit from every target, so the cost
+is $2n$. For $g=f'$ the pairing equals
+\[
+ \sum_{i=0}^{n-1}\left\{\int_{2i}^{2i+1}g(t)\dd t
+              -\int_{2i+1}^{2i+2}g(t)\dd t\right\}.
+\]
+Pair the two adjacent half-intervals about each interior integer
+by reflection. Each contribution has absolute value at most
+$\int_0^{1/2}(2t)^\alpha\dd t=1/(2r)$. The two outermost halves
+have opposite signs, so pairing them costs at most $(2n)^\alpha/2$.
+Thus the ratio of the test supremum to the cost is at most
+$1/(2r)+O(n^{\alpha-1})$.
+
+\subsection{A repeated four-point formula}
+For $j=2$ take an integer $N\ge2$ and set $h=1/(2N)$. On each
+cell $[i,i+1]$, $i=0,\ldots,n-1$, use the signed functional
+\begin{equation}\label{eq:cell}
+ L_i(f)=f(i+1)-f(i)
+    -N\{f(i+h)-f(i)+f(i+1)-f(i+1-h)\}.
+\end{equation}
+It annihilates polynomials of degree at most two. The right
+pair of atoms has net mass one and the left pair net mass minus
+one. Assign to each atom the integer label of its nearer endpoint.
+If a unit moves from label $a$ to label $b$, its cost is at least
+$(1-2h)^r(b-a)$. This is clear for $b\le a$. For $b>a$ use
+$b-a-2h\ge (1-2h)(b-a)$ and $(b-a)^r\ge b-a$. Summing the
+label differences yields a cost of at least $n(1-2h)^r$ for
+every coupling.
+
+Replace the expression multiplied by $N$ in \eqref{eq:cell},
+including that factor, by $(f'(i)+f'(i+1))/2$. The absolute error
+is at most $h$ for $f\in\T_r$. Indeed for
+$P(t)=f(i+t)-f(i)+f(i+1)-f(i+1-t)$ one has
+$|P''(t)|\le1$ for $0\le t\le h$ by the H\"older bound. Use
+$P(0)=0$ and $Nh=1/2$. With $g=f''$, integration by parts gives
+the resulting cell functional as
+\[
+ \int_0^1(1/2-t)g(i+t)\dd t.
+\]
+Pair the terms at $t$ and $1-t$ for $1/4\le t\le1/2$.
+For $0\le t\le1/4$ pair $g(i+t)$ with $g(i-t)$ across the
+left boundary of its cell. Reindexing costs at most $n^\alpha$
+in the whole sum, since the discrepancy involves only
+$g(-t)-g(n-t)$. After division by $n$ the two integral bounds add
+to
+\[
+ \int_0^{1/4}(1/2-t)(2t)^\alpha\dd t+
+ \int_{1/4}^{1/2}(1/2-t)(1-2t)^\alpha\dd t
+ =\frac12\int_0^{1/4}(2t)^\alpha\dd t
+ =\frac1{K_r}.
+\]
+We have proved
+\[
+ \frac1n\left|\sum_{i=0}^{n-1}L_i(f)\right|
+      \le \frac1{K_r}+n^{\alpha-1}+h .
+\]
+Let $n$ and then $N$ tend to infinity. Both arrays have integral
+multiplicities. A common change of coordinates $z\mapsto a+bz$,
+$b>0$, multiplies both quantities by $b^r$, since
+$f\mapsto b^{-r} f(a+b\,\cdot)$ maps the test class onto itself.
+This proves the remaining assertions
+of Theorem~\ref{thm:real}.
+
+\section{Three transport costs and the quadratic bounds}\label{sec:quadratic}
+
+\subsection{A variational formula}
+We prove Theorem~\ref{thm:quadid}. For two more increasing
+square-integrable functions $a,b$ of the same rank as $x,y$, put
+\[
+ J(a,b)=\E\big[(b-a)^2-2(a-x)^2-2(b-y)^2\big].
+\]
+By \eqref{eq:quantile}, this is the expression on the right of
+\eqref{eq:quadid} for the laws of $a,b$. Conversely, all pairs
+of auxiliary laws are represented this way.
+
+Set $z=(a+b)/2$. Since $a,b$ are nondecreasing,
+\[
+ |(b-a)(u)-(b-a)(v)|\le |(a+b)(u)-(a+b)(v)|.
+\]
+Consequently $g(z(u))=(b(u)-a(u))/2$ defines a $1$-Lipschitz
+function on the image of $z$, even on ranks where $z$ is constant.
+Extend $g$ to $\R$ with the same bound, for instance by taking the
+infimum of $g(s)+|t-s|$ over $s$ in that image. A primitive $f$ of
+this extension belongs to $\T_2$. Taylor's inequality at $z$ gives
+\begin{align*}
+ 4(f(y)-f(x))
+ &\ge 4g(z)(y-x)-2\big((y-z)^2+(x-z)^2\big)\\
+ &=(b-a)^2-2(a-x)^2-2(b-y)^2 .
+\end{align*}
+It follows that $J(a,b)\le4\zeta_2$.
+
+For the reverse direction choose $f\in\T_2$ with
+$\Delta f=\zeta_2$ as in Lemma~\ref{lem:quantile}. The maps
+$t\mapsto t\pm f'(t)$ are nondecreasing and grow at most linearly.
+Take $a=x-f'(x)$ and $b=y+f'(y)$. Taylor's inequalities at $x,y$,
+evaluated at a common point $s$, give
+\begin{align*}
+ f(y)-f(x)
+ &\le f'(y)(y-s)-f'(x)(x-s)+\tfrac12\big((y-s)^2+(x-s)^2\big)\\
+ &=\tfrac12\big((a-s)^2+(b-s)^2-(a-x)^2-(b-y)^2\big).
+\end{align*}
+This is the three-point estimate of Le Gruyer \cite{LeGruyer} in the form used in
+\cite[(2.7)]{BB}. Minimize in $s$ at $(a+b)/2$ and integrate to
+obtain $4\zeta_2\le J(a,b)$. This also proves attainment.
+
+\subsection{Bounds with three fixed data}
+We now prove Theorem~\ref{thm:envelopes}. For any two increasing
+square-integrable functions $a,b$, their covariance is nonnegative,
+as seen by integrating
+$(a(u)-a(v))(b(u)-b(v))$ over the rank square. Equality forces
+one function to be constant almost everywhere. Indeed, if both are
+nonconstant, each takes strictly separated values on some initial
+and final intervals of positive length. Intersecting the initial
+intervals and the final intervals gives a rectangle where the product
+is positive. In particular $0<h\le\sqrt{VU}$ when both variances
+are positive.
+
+First use the auxiliary pair $a=cx$, $b=dy$ with $c,d\ge0$.
+The variational formula implies
+\[
+ 4\zeta_2\ge (4c-c^2)V+(4d-d^2)U-2cdh-2S.
+\]
+Taking $(c,d)=(2,0)$ or $(0,2)$ gives $2|V-U|$ as a lower
+bound for $4\zeta_2$. When $h<\min(V,U)$, take
+\[
+ c=\frac{2U(V-h)}{VU-h^2},\qquad
+ d=\frac{2V(U-h)}{VU-h^2}.
+\]
+Then $cV+dh=2V$ and $dU+ch=2U$, so the right side is
+$2(cV+dU)-2S=4L$.
+
+To bound $J$ from above, put $s=a+b$ and
+$e=a-b-\E[a-b]$. Here and below $\|\cdot\|_2$ is the norm in
+the rank variable. The covariance inequality gives
+\[
+ \|s\|_2^2-\|e\|_2^2=4\operatorname{Cov}(a,b)+(\E[a+b])^2\ge0.
+\]
+Write $P=\|x+y\|_2=\sqrt{S+2h}$ and $Q=\|x-y\|_2=\sqrt{S-2h}$.
+Since $x,y$ are centered,
+\begin{align*}
+ J(a,b)&=-\|s\|_2^2+2\E[s(x+y)]+2\E[e(x-y)]-2S\\
+       &\le -\|s\|_2^2+2(P+Q)\|s\|_2-2S\\
+       &\le (P+Q)^2-2S=2PQ .
+\end{align*}
+This proves $\zeta_2\le B$. If $h^2=VU$ the bounds agree and
+are realized by $x=\sqrt V\,\xi$, $y=\sqrt U\,\xi$ with $\xi$
+an increasing symmetric sign of mean zero.
+
+Suppose $h^2<VU$. Equality at a maximizing pair would give
+$\|s\|_2=\|e\|_2$, since $Q>0$. Hence $a$ or $b$ is constant
+almost everywhere. If $a$ is constant, centering gives
+\[
+ J(a,b)=2(U-V)-\E[(a+b-2y)^2].
+\]
+If $b$ is constant, interchange $x,y$ and $a,b$. Either case
+contradicts $PQ>|V-U|$, since $P^2Q^2-(V-U)^2=4(VU-h^2)$.
+
+\subsection{Two atoms for the minimum}
+Let $v=\sqrt V$, $w=\sqrt U$, $\tau=h/(vw)$, so $0<\tau<1$.
+Use the following increasing coupling, with the entries in each row
+listed in order of rank.
+\[
+\begin{array}{c|ccc}
+ \text{mass} & \tau/(1+\tau) & (1-\tau)/(1+\tau) & \tau/(1+\tau)\\
+ \hline
+ x & -v\sqrt\tau & -v\sqrt\tau & v/\sqrt\tau\\
+ y & -w/\sqrt\tau & w\sqrt\tau & w\sqrt\tau
+\end{array}
+\]
+The means are zero, the variances are $V,U$ and the cross moment
+is $vw\tau=h$. When $h\ge\min(V,U)$ one support lies in the
+convex hull of the other. The outer two-point law dominates the
+inner law in convex order, by linear interpolation at its two atoms.
+Equation~\eqref{eq:area} gives $\zeta_2=|V-U|/2$.
+
+Otherwise $v>w\tau$ and $w>v\tau$. By equality of the means,
+$H(t)=\E[(t-y)_+-(t-x)_+]$ in order two. The four support points
+are now interlaced. On the central interval
+$[-v\sqrt\tau,w\sqrt\tau]$ one has
+\[
+ H(t)=\frac{(w-v)\sqrt\tau-(1-\tau)t}{1+\tau}.
+\]
+It vanishes at $t_0=(w-v)\sqrt\tau/(1-\tau)$ and is linear on
+each outer interval, vanishing at the extreme support points.
+The two triangles on either side of $t_0$ thus give
+\[
+ \int_\R |H(t)|\dd t
+  =\frac{(w-v\tau)^2+(v-w\tau)^2}{2(1-\tau^2)}
+  =\frac{(S-2h)VU}{VU-h^2}-\frac S2 .
+\]
+This proves attainment of the lower bound.
+
+\subsection{Three atoms for the supremum}
+We describe a family with exactly the prescribed moments at each
+stage. Let $\alpha,\beta>0$ satisfy
+\[
+ \alpha^2+\beta^2=1,\qquad \alpha^2-\beta^2=\frac{V-U}{PQ}.
+\]
+The strict inequality $|V-U|<PQ$ makes this possible.
+Choose two vectors in the positive quadrant by setting
+\[
+ (a,b)=\tfrac12\big((P+Q)\alpha,(P-Q)\beta\big),\qquad
+ (c,d)=\tfrac12\big((P-Q)\alpha,(P+Q)\beta\big).
+\]
+Their squared lengths are $V,U$ and their scalar product is $h$.
+Moreover
+\begin{equation}\label{eq:vector}
+ \frac{d^2-c^2}{2}-\frac{b^2-a^2}{2}=\frac{PQ}{2}=B.
+\end{equation}
+
+For $0<\lambda<1$ put $p=(1-\lambda^2)/2$. Map a vector
+$(a,b)$ to a function $X_\lambda(a,b)$ which takes, on consecutive
+rank intervals of lengths $p,\lambda^2,p$, the values
+\begin{equation}\label{eq:rare}
+ -\frac{a+b+\lambda(a-b)}{2\sqrt p},\qquad
+ \frac{\sqrt p\,(a-b)}{\lambda},\qquad
+ \frac{a+b-\lambda(a-b)}{2\sqrt p}.
+\end{equation}
+The mean vanishes. The squared norm is
+\[
+ \frac{(a+b)^2+\lambda^2(a-b)^2}{2}+p(a-b)^2=a^2+b^2.
+\]
+By linearity the map preserves scalar products. For $\lambda$
+sufficiently close to one the three values in \eqref{eq:rare}
+are increasing for both vectors. The resulting quantiles
+$x_\lambda=X_\lambda(a,b)$ and $y_\lambda=X_\lambda(c,d)$
+therefore keep $V,U,W_2^2$ fixed.
+
+The function $f(t)=t|t|/2$ has derivative $|t|$ and belongs to
+$\T_2$. Direct substitution gives
+\[
+ \E f(x_\lambda)
+ =\tfrac12\big(\lambda(b^2-a^2)+p(a-b)|a-b|\big)
+ \longrightarrow (b^2-a^2)/2 .
+\]
+By \eqref{eq:vector} the corresponding difference of expectations
+tends to $B$, proving sharpness of the upper bound.
+
+\section{A dual characterization on a bounded interval}\label{sec:flatdual}
+
+We prove Theorem~\ref{thm:dual}. Its necessity will let us use
+endpoint conditions on a test even though the distance in
+\eqref{eq:modified} imposes none.
+
+\begin{lemma}\label{lem:compact}
+The set $\mathcal K=\{f\in\T_k(s):f(0)=0\}$ is convex and compact
+in the topology of uniform convergence on compact sets.
+\end{lemma}
+
+\begin{proof}
+The derivative bounds and the normalization give $|f(z)|\le s^m|z|$.
+All derivatives of orders zero through $m$ are equicontinuous with
+uniform bounds on each compact interval. Arzel\`a--Ascoli and a
+diagonal subsequence give simultaneous local uniform limits of the
+functions and these derivatives. The fundamental theorem of calculus
+identifies the successive limits as derivatives of the first one.
+All bounds persist. The topology in question is metrizable and
+convexity follows from the triangle inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:separate}
+Let $(F_i)_{i\in I}$ be continuous affine functionals on a nonempty
+compact convex set $\mathcal K$. Suppose that for every finite list
+of indices, repetitions allowed, the sum of the listed functionals
+is nonnegative somewhere on $\mathcal K$. Then there is a point of
+$\mathcal K$ where all the functionals are nonnegative.
+\end{lemma}
+
+\begin{proof}
+By compactness it suffices to satisfy any finite subfamily.
+Repetition and division by a common denominator give the hypothesis
+for nonnegative rational weights on that subfamily. It extends to
+nonnegative real weights by uniform approximation on $\mathcal K$.
+Minimize $\sum_i(-F_i(f))_+^2$ over $\mathcal K$, and let $f$ be a
+minimizer. Put $w_i=(-F_i(f))_+$. Choose $g\in\mathcal K$ with
+$\sum_iw_iF_i(g)\ge0$. The derivative of the objective from $f$
+toward $g$ is
+\[
+ -2\sum_i w_i(F_i(g)-F_i(f))\le-2\sum_iw_i^2 .
+\]
+Minimality forces all $w_i=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual}]
+For sufficiency apply \eqref{eq:each} to the set of pairs
+$(x(u),y(u))$ and integrate, using \eqref{eq:quantile}.
+Conversely, assume the comparison holds with constant $C$. Fix
+$0<A<B<D$ and first take $\Gamma\subset[A,B]^2$. In addition to
+the pairs in $\Gamma$, allow \emph{all} pairs in $[0,A]^2$ and in
+$[B,D]^2$. Denote by $p$ the projection onto $[A,B]$. For every
+allowed pair impose on the set of Lemma~\ref{lem:compact} the condition
+\[
+ F_{uv}(f)=f(v)-f(u)-C^{-1}|p(v)-p(u)|^k\ge0.
+\]
+Given a list of $n\ge1$ pairs, take empirical laws on its first and second
+coordinates. Projecting both coordinates leaves a monotone relation
+because the extra pairs collapse to $(A,A)$ or $(B,B)$. Thus the
+original projected pairing has minimum cost. Indeed, sorting lexicographically after projection orders
+both projected lists. Projection also contracts distances. It follows that
+\[
+ \frac1n\sum_i|p(v_i)-p(u_i)|^k
+ \le W_k^k\le C\zetas
+   =\frac Cn\max_{f\in\mathcal K}\sum_i\big(f(v_i)-f(u_i)\big).
+\]
+For the last equality use symmetry, normalization and compactness.
+Lemma~\ref{lem:separate} now gives all the conditions at once.
+The extra pairs in both orientations force $f$ to be constant
+on each of $[0,A]$ and $[B,D]$. Continuing by these constants to
+the two half-lines leaves a function in $\T_k(s)$. In particular,
+the $m$th derivative remains $1$-Lipschitz since it vanishes at
+the joins.
+
+For arbitrary $\Gamma$ project both coordinates onto $[A,B]$.
+Monotonicity persists. The test just constructed for the projection
+has $f=f\circ p$, so its increments on the original pairs have the
+required lower bound with projected lengths. Take $A\downarrow0$,
+$B\uparrow D$ and pass to a subsequence by Lemma~\ref{lem:compact}.
+Its limit is constant on the two half-lines and satisfies
+\eqref{eq:each} for every pair in $\Gamma$.
+\end{proof}
+
+
+\section{Flat tests and bounded derivatives}\label{sec:profiles}
+
+For $D,s,c>0$ consider a function $F\in\T_k(s)$ which is constant
+on each of $(-\infty,0]$ and $[D,\infty)$, satisfies $F(0)=0$ and
+has
+\begin{equation}\label{eq:increment}
+ F(v)-F(u)\ge c(v-u)^k\qquad (0\le u\le v\le D).
+\end{equation}
+We call this a flat test on $[0,D]$. First we find the best
+increment constant on $[0,1]$ when $s=1$.
+
+\begin{proposition}\label{prop:bob}
+The greatest $c$ in \eqref{eq:increment} for $D=s=1$ is $1/K_k$.
+An extremizer is
+\begin{equation}\label{eq:flat}
+ F(z)=\frac{(-1)^m}{m!}\int_0^1 h(t)(z-t)_+^m\dd t .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Orthogonality in Lemma~\ref{lem:abs} gives constancy for $z\ge1$.
+On $(0,1)$ the $k$th derivative is $(-1)^m h$ almost everywhere.
+All derivatives of orders one through $m$ are continuous, vanish
+at both ends and have absolute value at most one, by repeated
+integration from zero. In particular $F^{(m)}$ is $1$-Lipschitz.
+For $0\le u<v\le1$ apply the residual argument of \eqref{eq:runabs} to
+$(v-t)_+^m-(u-t)_+^m$, interpolating on the entire interval $[0,1]$.
+The integral of this step against $(-1)^mh$ equals the absolute
+integral of its residual, hence is at least $4^{-m}(v-u)^k$.
+This proves \eqref{eq:increment}.
+
+Conversely, for any flat test the function $g=F^{(k)}$ annihilates
+$\mathcal P_{m-1}$ by integration by parts and the vanishing endpoint
+derivatives. Consequently
+\[
+ m!c\le m!F(1)=\int_0^1(1-t)^mg(t)\dd t
+     =(-1)^m\int_0^1\Pi(t)g(t)\dd t\le4^{-m}.
+\]
+The endpoint bound holds for every $F\in\T_k$ with $F(0)=0$
+and flat ends. In particular, $F^{(m)}$ is absolutely continuous
+on $[0,1]$. Equality forces $g=(-1)^m h$
+almost everywhere on $[0,1]$. Integrating from zero recovers
+\eqref{eq:flat} uniquely.
+\end{proof}
+
+Up to normalization and change of interval, the derivative $F'$ in
+\eqref{eq:flat} is Schoenberg's perfect B-spline \cite{Schoenberg}.
+Its knots are the shifted extrema of the Chebyshev polynomial
+of the first kind of degree $k$, and its $(k-1)$st derivative
+alternates between $1$ and $-1$ on the successive pieces.
+The endpoint extremum goes back to Louboutin, as described by
+de~Boor \cite[Section~8]{deBoor}. For transport we need the
+simultaneous lower bound on the increments over all subintervals.
+
+Proposition~\ref{prop:bob} gives the optimal increment constant for
+integer-order $p$-functions in the two-sided Lipschitz class used for
+transport in \cite{Bobkov}. We specify the convention because (6.2)
+of the author's preprint displays a one-sided inequality. We use
+$|F^{(m)}(v)-F^{(m)}(u)|\le v-u$ for $u\le v$, consistent with the
+sentence following (6.2) and with the test class in Definition~1.1
+there. With this convention the functions in Definition~6.1 extend
+by constants at the ends, and restriction gives the converse.
+For comparison, \cite[Lemma~6.2 and Proposition~7.3]{Bobkov} give
+the bounds $(8k)^{-k}$ and $1/k!$.
+
+The next argument uses the pasting construction of Bobkov
+\cite[Section~6, in particular (6.4) and (6.6)]{Bobkov}.
+At integer orders the highest continuous derivative is Lipschitz,
+so the joining step preserves its full bound.
+
+\begin{lemma}\label{lem:paste}
+Suppose a flat test on $[0,D]$ satisfies \eqref{eq:increment} at
+scale $s$. Then $C_k(D,s)\le1/c$.
+\end{lemma}
+
+\begin{proof}
+Select finitely many ranks and form their runs as in
+Section~\ref{sec:local}. For each hull $[L,L+d]$ of direction
+$\delta$ put $\lambda=d/D$ and use the function
+\[
+ f_J(z)=\delta\lambda^k F((z-L)/\lambda).
+\]
+It belongs to $\T_k(\lambda s)$. Add these functions over the runs.
+Since the open hulls are disjoint, at most one summand has a nonzero
+derivative at any point. The sum $f$ belongs to $\T_k(s)$, since the
+$m$th derivative vanishes at all hull endpoints and is $1$-Lipschitz
+on each piece. For every selected rank we have
+\begin{equation}\label{eq:sampletest}
+ f(y)-f(x)\ge c|y-x|^k .
+\end{equation}
+
+Subtracting $f(0)$ gives a test in the compact set of
+Lemma~\ref{lem:compact}. The constraints \eqref{eq:sampletest}
+are closed there and have the finite intersection property.
+Thus a single test satisfies them at all ranks. Integrating
+proves the assertion. The same argument works on any set of
+ranks of full measure.
+\end{proof}
+
+\section{The critical derivative scale}\label{sec:amplitude}
+
+We now bound all derivatives of \eqref{eq:flat} using the exact
+size of the highest continuous one. Set
+\[
+ z(v)=\frac{1+\cos v}{2},\qquad
+ \omega(v)=\sgn\sin(kv),\qquad
+ Sf(v)=\frac12\int_0^v\sin t\,f(t)\dd t\qquad(0\le v\le\pi).
+\]
+Since $h(z(v))=\omega(v)$ almost everywhere, integration from the
+right endpoint gives
+\begin{equation}\label{eq:S}
+ F^{(k-j)}(z(v))=(-1)^{m+j} S^j\omega(v)
+                  \qquad(1\le j\le m).
+\end{equation}
+
+\begin{lemma}\label{lem:layers}
+We have $\|S\omega\|_\infty=\rho_k$ and
+$\|S^j\omega\|_\infty\le\rho_k^j$ for $2\le j\le m$.
+Also $K_k^{-1}<\rho_k^m$.
+\end{lemma}
+
+\begin{proof}
+Write $\alpha=\pi/k$. The function $S\omega$ is monotone between
+successive $i\alpha$. Summing the signed increments
+$(-1)^i(\cos(i\alpha)-\cos((i+1)\alpha))/2$ gives
+\begin{equation}\label{eq:peak}
+ S\omega(i\alpha)=\frac{(-1)^{i+1}}2
+                      \tan(\alpha/2)\sin(i\alpha)
+ \qquad(0\le i\le k).
+\end{equation}
+This proves the first assertion. For $k=2$ there is no further
+derivative to estimate. For $k=3$, on $[0,1/2]$ one has $F'(z)=z^2/2$
+up to $1/4$ and $F'(z)=1/16-(1/2-z)^2/2$ thereafter, with the
+other half given by reflection. This gives $\|F'\|_\infty=1/16$.
+The last assertion is immediate in these two orders.
+
+Suppose $k\ge4$. Since $\sin(\lfloor k/2\rfloor\alpha)\ge
+\cos(\alpha/2)$, concavity of sine on $[0,\pi/8]$ yields
+\begin{equation}\label{eq:rho}
+ \rho_k\ge\frac12\sin\frac{\pi}{2k}\ge\frac3{4k}.
+\end{equation}
+Here $\sin(\pi/8)>3/8$. The bound $k^{k-1}<3^{k-1}(k-1)!$
+follows by induction from $(1+1/k)^k<3$. This proves the last
+assertion.
+
+For integers $n>j\ge0$ put
+\[
+ T_j(n)=\frac{n}{2^j\prod_{i=0}^j(n-j+2i)} .
+\]
+The identity
+\[
+ S(\sin(n\,\cdot))(v)=
+ \frac14\left(\frac{\sin((n-1)v)}{n-1}
+               -\frac{\sin((n+1)v)}{n+1}\right)\qquad(n\ge2)
+\]
+implies $\|S^j(\sin(n\,\cdot))\|_\infty\le T_j(n)$ by induction.
+Indeed $T_0(n)=1$ and
+\[
+ T_{j+1}(n)=\frac14\left(\frac{T_j(n-1)}{n-1}
+                             +\frac{T_j(n+1)}{n+1}\right)
+ \qquad(n>j+1).
+\]
+Pairing factors symmetric about $n$ in the product gives
+$T_j(\ell k)\le\ell^{-j}T_j(k)$ for each positive integer $\ell$.
+
+To pass to the square wave, use the absolutely convergent Abel sums
+\[
+ \frac4\pi\sum_{\ell\ge1,\ \ell\ \mathrm{odd}}
+        \frac{r^\ell}{\ell}\sin(\ell kv)
+ =\frac2\pi\arctan\frac{2r\sin(kv)}{1-r^2}\qquad(0<r<1).
+\]
+This follows by taking imaginary parts in the power series for
+$\log((1+z)/(1-z))$. The right side is bounded by one in absolute
+value and converges to $\omega$. Dominated convergence gives, for
+$2\le j<k$,
+\[
+ \|S^j\omega\|_\infty\le
+ \frac4\pi\sum_{\ell\ge1,\ \ell\ \mathrm{odd}}\ell^{-3} T_j(k)
+ \le\frac{17}{4\pi}T_j(k)<\frac{11}8T_j(k).
+\]
+The sum after the first term is bounded by $1/16$ by telescoping
+$\ell^{-3}\le((\ell-1)^{-2}-(\ell+1)^{-2})/4$.
+
+It remains to bound $R_j=(11/8)(4k/3)^jT_j(k)$ by one.
+These numbers are log-convex in $j$, since for $1\le j\le k-2$
+\[
+ \frac{T_j(k)^2}{T_{j-1}(k)T_{j+1}(k)}
+   =\prod_{i=0}^j\left(1-\frac1{(k-j+2i)^2}\right).
+\]
+Thus only the ends $j=2$ and $j=k-1$ matter.
+The first follows from $T_2(k)=1/(4(k^2-4))$. At the other end
+\[
+ R_{k-1}=\frac{11}8\left(\frac{2k}3\right)^{k-1}
+                              \frac{k}{(2k-1)!!}.
+\]
+This is less than one at $k=4,5$. Its ratio at $k+1$ to its value
+at $k$ is $2(k+1)(1+1/k)^k/(3(2k+1))<1$ for $k\ge5$, using
+$\mathrm e<11/4$. Together with \eqref{eq:rho} this proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Since $\zetas\le\zeta_k$, the empirical examples of
+Theorem~\ref{thm:ideal} give $C_k(D,s)\ge K_k$ at every scale.
+By \eqref{eq:S} and Lemma~\ref{lem:layers}, the function $F$ in
+\eqref{eq:flat} belongs to $\T_k(\rho_k)$. Hence $D^k F(z/D)$
+works at scale $\rho_kD$ with increment constant $1/K_k$ on
+$[0,D]$. Lemma~\ref{lem:paste} gives the required upper bound
+for all $s\ge\rho_k D$.
+
+Suppose now that $C_k(D,s)=K_k$. Apply Theorem~\ref{thm:dual} to
+$\Gamma=\{(0,D)\}$. The resulting $f$ has flat ends and
+$G(z)=D^{-k}(f(Dz)-f(0))$ belongs to $\T_k(s/D)$ with
+$G(1)\ge1/K_k$. The endpoint bound and its equality case in the
+proof of Proposition~\ref{prop:bob} force $G=F$. Thus
+$s/D\ge\|F^{(m)}\|_\infty=\rho_k$ by Lemma~\ref{lem:layers}.
+\end{proof}
+
+\section{All scales in orders two and three}\label{sec:low}
+
+\subsection{Upper bounds}
+Let $a=\min(s,D/2)$ and $b=\min(s,D/4)$.
+Use flat tests $F$ with $F(0)=0$, whose first derivatives on $[0,D]$
+are $v_k(\min(z,D-z))$, where
+\[
+ v_2(t)=\min(t,a),\qquad
+ v_3(t)=
+ \begin{cases}
+ t^2/2 & 0\le t\le b,\\
+ b^2-(2b-t)^2/2 & b\le t\le2b,\\
+ b^2 & t\ge2b.
+ \end{cases}
+\]
+The derivatives are zero outside $[0,D]$. At $D=1$ and the
+critical scales these are Rio's functions in
+\cite[(3.6b), (3.6c) and (3.11)]{Rio}. They are also the derivatives
+of \eqref{eq:flat} in these orders. The corresponding integrated
+profiles are familiar in motion planning. They are obtained by
+successive rectangular averages with lengths $D-a,a$ and
+$D-2b,b,b$, respectively, up to normalization
+\cite[Section~2]{BM}. For the comparison on subintervals we
+use the criterion in \cite[Lemma~7.1]{Bobkov}.
+
+For $k=2$ the derivative is bounded by $a$ and $1$-Lipschitz.
+For $k=3$ the second derivative is continuous, bounded in absolute
+value by $b$, and piecewise linear with slopes of absolute value
+at most one. Thus the tests satisfy \eqref{eq:modified}. Each $v_k$
+is nondecreasing with $v_k(t)/t^m$ nonincreasing for $t>0$,
+as follows by differentiation on the displayed pieces.
+A positive affine contraction $T$ of $[0,D]$ onto a subinterval,
+of ratio $\lambda$, satisfies
+$\min(Tz,D-Tz)\ge\lambda\min(z,D-z)$. Consequently
+$F'(Tz)\ge\lambda^m F'(z)$ and integration yields
+\eqref{eq:increment} with
+\[
+ c=\frac{F(D)}{D^k}=
+ \begin{cases}
+ a(D-a)/D^2 & k=2,\\
+ b^2(D-2b)/D^3 & k=3 .
+ \end{cases}
+\]
+Lemma~\ref{lem:paste} proves the upper bounds.
+
+\subsection{Endpoint bounds}
+Write $C=C_k(D,s)$. For any order, Theorem~\ref{thm:dual} applied
+to the pair $(0,D)$ gives $f\in\T_k(s)$ with flat ends and
+$f(D)-f(0)\ge D^k/C$. Since $|f'|\le s^m$, $\Lip(f')\le s^{m-1}$
+and $f'(D)=f'(0)=0$, we get
+\begin{equation}\label{eq:edge}
+ \frac{D^k}{C}\le f(D)-f(0)
+ \le s^{m-1}\int_0^D\min(t,D-t,s)\dd t
+ =s^{m-1}a(D-a)<s^m D .
+\end{equation}
+This proves the matching lower bound for $k=2$ and the lower
+bound in \eqref{eq:bounds} in every order.
+
+For $k=3$, Theorem~\ref{thm:critical} settles $s\ge D/4$. Suppose
+$s\le D/4$. We claim that for every $f\in\T_3(s)$,
+\begin{equation}\label{eq:endpoint}
+ f(2s)-f(0)\le s^3+\tfrac32 s f'(0)+s^2 f''(0).
+\end{equation}
+Put $v=f'$. On $[0,s]$ use
+$v(t)\le v(0)+tv'(0)+t^2/2$. On $[s,2s]$ the function
+$v(t)+t^2/2$ is convex because $v'$ is $1$-Lipschitz.
+Its chord is bounded above by the line joining the heights
+$v(0)+sv'(0)+s^2$ and $3s^2$, using $v(2s)\le s^2$. Integrating
+both bounds gives respectively
+\[
+ sv(0)+\tfrac12s^2v'(0)+s^3/6,\qquad
+ \tfrac12sv(0)+\tfrac12s^2v'(0)+5s^3/6 .
+\]
+This proves \eqref{eq:endpoint}.
+
+Apply \eqref{eq:endpoint} to the test with flat ends and its
+reflection $t\mapsto-f(D-t)$. The derivative terms vanish.
+On $[2s,D-2s]$ use $|f'|\le s^2$. Consequently
+\[
+ D^3/C\le f(D)-f(0)\le 2s^3+s^2(D-4s)=s^2(D-2s).
+\]
+This completes the proof of Theorem~\ref{thm:small}.
+
+\section{The best constant as a function of scale}\label{sec:shape}
+
+\subsection{Strictness for distinct laws}
+\begin{proof}[Proof of Theorem~\ref{thm:shape}\textup{(i)}]
+Translate the support interval to $[0,D]$ and put $c=1/C_k(D,s)$.
+We have $c\le1/K_k$ by
+Theorem~\ref{thm:critical} and $c<(s/D)^m$ by \eqref{eq:edge}.
+For the given pair of laws we first find a scale $r<s$ at which
+\begin{equation}\label{eq:slack}
+ c W_k^k\le\zeta_k^{(r)} .
+\end{equation}
+If almost all displacements have one weak sign, a linear function
+of slope $cD^m$ or $-cD^m$ works with $r=(cD^m)^{1/m}$.
+
+Otherwise choose two fixed ranks with opposite strict signs and
+with displacements of length at least $\eta>0$. Add them to every
+finite sample of ranks. Each run has hull $[L,L+d]$ of length
+$d\le D-\eta$, since it misses the interior of the fixed move of
+opposite sign. Set $\lambda=d/D$. Carry the pairs in the run to
+$[0,D]^2$ by applying $z\mapsto(z-L)/\lambda$ in both coordinates.
+By Theorem~\ref{thm:dual} a single $f_J$ with flat ends at scale $s$
+satisfies \eqref{eq:each} on the resulting monotone relation with
+$C=1/c$. The rescaled function $\lambda^k f_J((z-L)/\lambda)$
+therefore satisfies \eqref{eq:sampletest} on the run and belongs
+to $\T_k(\lambda s)$. Add these functions and pass to all ranks as
+in Lemma~\ref{lem:paste}. This gives \eqref{eq:slack} with
+$r=(1-\eta/D)s$.
+
+To turn this margin into strictness we need a test $p$ at some finite
+scale $R$ with $\Delta p>W_k^k/K_k$. We have
+\begin{equation}\label{eq:extra}
+ \int_{-1}^D|H|\dd t>4^{-m}W_k^k .
+\end{equation}
+Indeed, if the moments match then $H$ vanishes outside $[0,D]$ and
+Theorem~\ref{thm:ideal} applies. Otherwise $H$ is a nonzero
+polynomial on $[-1,0]$ and \eqref{eq:localabs} applies on $[0,D]$.
+
+Start with $g=\sgn H$ on $[-1,D)$. Perform the following
+operation $m$ times. Append a negative translated copy of the
+whole current function on the next half-open interval of the
+same length. Extend by zero elsewhere. The resulting $g$ has
+$|g|\le1$ and annihilates $\mathcal P_{m-1}$, since each operation
+replaces a polynomial in the pairing by a difference of translates,
+lowering its degree. Set
+\[
+ p(z)=\frac1{m!}\int_\R(z-t)_+^m g(t)\dd t .
+\]
+Its positive-order derivatives through $m$ vanish off a compact
+interval, so $p\in\T_k(R)$ for some finite $R$. By Fubini and
+$H=0$ to the right of $D$ we get $m!\Delta p=\int_{-1}^D |H|$.
+
+Choose $0<\theta<1$ so small that
+$(1-\theta)r^j+\theta R^j\le s^j$ for $1\le j\le m$. Then
+$(1-\theta)f+\theta p\in\T_k(s)$ for every $f\in\T_k(r)$. Taking
+suprema and using symmetry of the test class,
+\[
+ \zetas\ge (1-\theta)\zeta_k^{(r)}+\theta\Delta p>cW_k^k
+\]
+by \eqref{eq:slack}, \eqref{eq:extra} and $c\le1/K_k$.
+\end{proof}
+
+\subsection{Concavity}
+\begin{proof}[Proof of Theorem~\ref{thm:shape}\textup{(ii)}]
+Let $u^m=\theta s^m+(1-\theta)t^m$ for $s,t>0$ and
+$0\le\theta\le1$. We have
+\[
+ \theta\T_k(s)+(1-\theta)\T_k(t)\subset\T_k(u)
+\]
+by concavity of $v^{j/m}$ for $1\le j\le m$. Taking the supremum
+of $\Delta f$ gives concavity of the modified distance as a
+function of $s^m$. The identity
+\[
+ \frac1{C_k(D,s)}
+   =\inf_{\substack{\mu,\nu\ \mathrm{on}\ [0,D]\\ \mu\ne\nu}}
+           \frac{\zetas}{W_k^k}
+\]
+preserves concavity. By Theorem~\ref{thm:critical} this function
+first reaches its maximum at $(\rho_kD)^m$. The chord from any
+earlier point to this maximum has strictly positive slope, giving
+the strict monotonicity.
+\end{proof}
+
+\subsection{Small scales}
+\begin{proof}[Proof of Theorem~\ref{thm:shape}\textup{(iii)}]
+It remains to prove the upper bound in \eqref{eq:bounds}.
+Set $d=D-2ms>0$ and define
+\[
+ F_0(z)=\clip_{[0,d]}(z),\qquad
+ F_j(z)=\frac12\int_0^{2s}F_{j-1}(z-t)\dd t
+                            \qquad (1\le j\le m).
+\]
+Then $F_j$ vanishes on $(-\infty,0]$ and equals $s^jd$ on
+$[d+2js,\infty)$. The identity
+\[
+ F_j'(z)=\tfrac12\big(F_{j-1}(z)-F_{j-1}(z-2s)\big)
+\]
+gives $F_j\in C^j$ with $\Lip(F_j^{(j)})\le1$ by induction.
+For $1\le i\le j$ it also gives
+$\|F_j^{(i)}\|_\infty\le s\Lip(F_{j-1}^{(i-1)})\le s^{j+1-i}$,
+using $\Lip(F_0)=1$ to begin the induction. Thus $F_m\in\T_k(s)$.
+
+Write $B=[0,d]\times[0,2s]^m$ and let $\sigma$ be the sum of its
+coordinates. By Fubini, $F_m(v)-F_m(u)$ is $2^{-m}$ times the
+volume of the part of $B$ where $u<\sigma\le v$. For
+$0\le u<v\le D$ set $\lambda=(v-u)/D$. If $\lambda<1$, choose
+$w\in B$ with $\sigma(w)=u/(1-\lambda)$, which lies in $[0,D]$.
+The image of $B$ under $z\mapsto(1-\lambda)w+\lambda z$
+lies in this slab up to its lower face. Consequently
+\[
+ F_m(v)-F_m(u)\ge \lambda^k s^m d .
+\]
+This holds also for $\lambda=1$, with equality.
+Lemma~\ref{lem:paste} now gives $C_k(D,s)\le D^k/(s^m d)$.
+Together with \eqref{eq:edge} this proves \eqref{eq:bounds}, and
+division by $(D/s)^m$ gives the asymptotic equivalent.
+\end{proof}
+
+\clearpage
+\section{Formal verification}\label{sec:formal}
+
+The file \lean{SharpTransport.lean} uses Lean~4.24.0 and Mathlib.
+Names below are relative to \lean{SharpTransport.Bounds}. In the
+second group prepend \lean{Fractional.} and read the Lean parameter
+$m$ as $j$ in $r=j+\alpha$. Elsewhere $m=k-1$. The definitions
+\lean{WPower}, \lean{ZetaDist} and \lean{Modified} use the coupling
+infimum and the two test suprema. We use the ideal distance as a
+real number only under the matching hypotheses.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.00}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Lemma~\ref{lem:quantile} & \lean{optimal_cost}, \lean{law_area}, \lean{maximal_difference}\\
+Proposition~\ref{prop:local} & \lean{absolute_law_polynomial}, \lean{positive_law_polynomial}\\
+Theorem~\ref{thm:ideal} & \lean{sharp_rio}, \lean{strict_rio}, \lean{empirical_ideal_best}\\
+Theorem~\ref{thm:order}, \eqref{eq:direction} & \lean{positive_law}, \lean{strict_positive_law}, \lean{directional_best}\\
+Theorem~\ref{thm:order}, \eqref{eq:symmetric} & \lean{sharp_ordered}, \lean{strict_ordered}\\
+Ordered examples & \lean{empirical_directional_best}, \lean{empirical_ordered_equality}\\
+Inequality \eqref{eq:gain} & \lean{Strict.bonus_local_of_order}\\
+\midrule
+Theorem~\ref{thm:real}, $1<r\le2$ & \lean{low_sharp}, \lean{low_strict}, \lean{low_estimate}\\
+Theorem~\ref{thm:real}, $2<r\le3$ & \lean{high_sharp}, \lean{high_strict}, \lean{high_estimate}\\
+Profile estimates & \lean{Rio.low_center}, \lean{Rio.high_center}\\
+Inequalities \eqref{eq:perturb}--\eqref{eq:growth} & \lean{centered}, \lean{mapped}, \lean{center_growth}\\
+Inequalities \eqref{eq:real} and \eqref{eq:quaddef} & \lean{center_deficit}, \lean{quadratic_deficit}, \lean{quadraticRate_eq}\\
+Theorem~\ref{thm:quadid} & \lean{quad_identity}, \lean{midpoint_test}, \lean{quad_attain}\\
+Theorem~\ref{thm:envelopes} & \lean{sharp_envelopes}, \lean{boundary_envelope}\\
+Extremal examples & \lean{binary_bound}, \lean{rare_bound}\\
+\midrule
+Theorem~\ref{thm:dual} & \lean{Dual.valid_iff_flat}\\
+Proposition~\ref{prop:bob} & \lean{bobkov_isGreatest}\\
+Lemma~\ref{lem:paste} & \lean{Dual.valid_of_profile}\\
+Lemma~\ref{lem:layers}, $k\ge4$ & \lean{Transition.first_bound}, \lean{Transition.first_peak}\\
+ & \lean{Transition.layer_bounds}, \lean{Transition.amplitude_strict}\\
+Theorem~\ref{thm:critical} & \lean{critical_iff}, \lean{critical_optimum}, \lean{strict_critical}\\
+Theorem~\ref{thm:small}, \eqref{eq:two} & \lean{sharp_cap_one}, \lean{strict_cap_one}\\
+Theorem~\ref{thm:small}, \eqref{eq:three} & \lean{sharp_cap_two}, \lean{strict_cap_two}\\
+\midrule
+Best constant & \lean{Dual.best_least}, \lean{Dual.best_unit}\\
+Theorem~\ref{thm:shape}(i) & \lean{Dual.strict_best}\\
+Theorem~\ref{thm:shape}(ii) & \lean{Dual.best_concave}, \lean{Dual.best_strict}\\
+Theorem~\ref{thm:shape}(iii) & \lean{Dual.small_bounds}, \lean{Dual.small_limit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \eqref{eq:mapped}, equal-weight samples record the cost and all
+test increments simultaneously. A uniform Lipschitz bound allows
+the choice of test after sampling. At nonintegral orders the proof
+uses the quantile coupling for the upper bound and estimates every
+coupling of the finite examples from below. Their rescaling into a
+prescribed interval is given in Section~\ref{sec:real}.
+Theorem~\ref{thm:envelopes} is formalized for centered laws. The
+two-point example uses Taylor inequalities in place of triangle areas.
+
+For Theorem~\ref{thm:dual} the formal proof imposes closed Taylor
+bounds in a product of compact intervals. To prove necessity in
+Theorem~\ref{thm:critical}, \lean{Transition.variation} perturbs
+the gap polynomial of Section~\ref{sec:sharp} by a rational constant.
+A first variation bounds the signed integral of $h$ over each terminal
+interval by $s/D$. In Theorem~\ref{thm:small} finite differences
+enforce the endpoint conditions. In Theorem~\ref{thm:shape}\textup{(iii)}
+one-dimensional changes of variable replace the volume argument.
+
+\smallskip
+\noindent\textit{Disclosure.} The development of the mathematical
+arguments, the formal proofs and the manuscript involved substantial
+use of generative AI tools.
+
+\begin{thebibliography}{99}
+
+\bibitem{BM}
+L.~Biagiotti and C.~Melchiorri,
+\emph{FIR filters for online trajectory planning with time- and
+frequency-domain specifications},
+Control Eng. Pract. \textbf{20} (2012), 1385--1399.
+\href{https://doi.org/10.1016/j.conengprac.2012.08.005}{doi:10.1016/j.conengprac.2012.08.005}.
+
+\bibitem{Bobkov}
+S.~G.~Bobkov, \emph{Zolotarev-type distances},
+Pure Appl. Funct. Anal. \textbf{10} (2025), no.~5, 1207--1228.
+We use the numbering in the
+\href{https://www-users.cse.umn.edu/~bobko001/preprints/Zolotarev-type.distances.2.pdf}{author's preprint}.
+
+\bibitem{BL}
+S.~G.~Bobkov and M.~Ledoux,
+\emph{Fourier analytic bounds for Zolotarev distances and applications
+to empirical measures}, in \emph{High Dimensional Probability X},
+Springer, Cham, 2026, 259--312.
+\href{https://doi.org/10.1007/978-3-032-06057-0_9}{doi:10.1007/978-3-032-06057-0\_9}.
+We use the numbering in the
+\href{https://www-users.cse.umn.edu/~bobko001/preprints/Fourier.for.Zolotarev-type.distance.5.pdf}{authors' preprint}.
+
+\bibitem{BB}
+K.~Bo{\l}botowski and G.~Bouchitt\'e,
+\emph{Sharp inequalities between Zolotarev and Wasserstein distances
+in $\mathcal P_2(\R^d)$},
+Probab. Theory Relat. Fields \textbf{196} (2026), 3139--3155.
+\href{https://doi.org/10.1007/s00440-026-01527-4}{doi:10.1007/s00440-026-01527-4}.
+We use the numbering in
+\href{https://arxiv.org/abs/2511.00232}{arXiv:2511.00232}.
+
+\bibitem{BV}
+M.~V.~Boutsikas and E.~Vaggelatou,
+\emph{On the distance between convex-ordered random variables,
+with applications},
+Adv. Appl. Probab. \textbf{34} (2002), 349--374.
+\href{https://doi.org/10.1239/aap/1025131222}{doi:10.1239/aap/1025131222}.
+
+\bibitem{deBoor}
+C.~de~Boor, \emph{Splines as linear combinations of B-splines.
+A survey}, in \emph{Approximation Theory II},
+G.~G.~Lorentz, C.~K.~Chui and L.~L.~Schumaker (eds.),
+Academic Press, New York, 1976, 1--47.
+\href{https://ftp.cs.wisc.edu/Approx/survey76.pdf}{Emended version, 1986}.
+
+\bibitem{DLS}
+M.~Denuit, C.~Lef\`evre and M.~Shaked, \emph{The $s$-convex orders
+among real random variables, with applications},
+Math. Inequal. Appl. \textbf{1} (1998), 585--613.
+\href{https://doi.org/10.7153/mia-01-56}{doi:10.7153/mia-01-56}.
+
+\bibitem{KZ}
+A.~Korkine and G.~Zolotareff,
+\emph{Sur un certain minimum},
+Nouv. Ann. Math. (2) \textbf{12} (1873), 337--355.
+\href{https://www.numdam.org/item/NAM_1873_2_12__337_0/}{Numdam}.
+
+\bibitem{LeGruyer}
+E.~Le Gruyer, \emph{Minimal Lipschitz extensions to differentiable
+functions defined on a Hilbert space},
+Geom. Funct. Anal. \textbf{19} (2009), 1101--1118.
+\href{https://doi.org/10.1007/s00039-009-0027-1}{doi:10.1007/s00039-009-0027-1}.
+
+\bibitem{Mot}
+V.~P.~Motornyi,
+\emph{On the best quadrature formula of the form
+$\sum_{k=1}^np_kf(x_k)$ for some classes of differentiable periodic
+functions}, Math. USSR-Izv. \textbf{8} (1974), 591--620.
+\href{https://doi.org/10.1070/IM1974v008n03ABEH002122}{doi:10.1070/IM1974v008n03ABEH002122}.
+
+\bibitem{Rio}
+E.~Rio, \emph{Upper bounds for minimal distances in the central limit
+theorem}, Ann. Inst. Henri Poincar\'e Probab. Stat.
+\textbf{45} (2009), 802--817.
+\href{https://doi.org/10.1214/08-AIHP187}{doi:10.1214/08-AIHP187}.
+
+\bibitem{Schoenberg}
+I.~J.~Schoenberg, \emph{The perfect B-splines and a time-optimal
+control problem}, Israel J. Math. \textbf{10} (1971), 261--274.
+\href{https://doi.org/10.1007/BF02771643}{doi:10.1007/BF02771643}.
+
+\bibitem{Strassen}
+V.~Strassen, \emph{The existence of probability measures with given
+marginals}, Ann. Math. Statist. \textbf{36} (1965), 423--439.
+\href{https://doi.org/10.1214/aoms/1177700153}{doi:10.1214/aoms/1177700153}.
+
+\end{thebibliography}
+\end{document}
