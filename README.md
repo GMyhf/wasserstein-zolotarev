@@ -23,20 +23,20 @@ This manuscript is a preprint. Run `sha256sum -c SHA256SUMS` from the repository
 
 ## Typesetting
 
-The LaTeX source includes its bibliography. Run pdfLaTeX three times. The distributed PDF was built with TeX Live 2025, job name `main` and a fixed timestamp. To reproduce it from the repository root in a POSIX shell, use the following commands.
+The LaTeX source includes its bibliography. Run pdfLaTeX three times. The distributed PDF was built with TeX Live 2025, job name `sharp-transport` and a fixed timestamp. To reproduce it from the repository root in a POSIX shell, use the following commands.
 
 ```sh
 (
     set -e
     work=$(mktemp -d)
-    cp papers/sharp-transport.tex "$work/main.tex"
+    cp papers/sharp-transport.tex "$work/sharp-transport.tex"
     cd "$work"
     export SOURCE_DATE_EPOCH=1798286400 FORCE_SOURCE_DATE=1
     for i in 1 2 3
     do
-        pdflatex -no-shell-escape -halt-on-error main.tex
+        pdflatex -no-shell-escape -halt-on-error sharp-transport.tex
     done
-    echo "$work/main.pdf"
+    echo "$work/sharp-transport.pdf"
 )
 ```
 
