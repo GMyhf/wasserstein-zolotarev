@@ -40,11 +40,9 @@
 
 \begin{document}
 \begin{abstract}
-We determine the best constant in $W_r^r\le K_r\zeta_r$ on the
-real line for every integer $r\ge2$ and every real $1<r\le3$.
-For integer orders it is $4^{r-1}(r-1)!$. For $1<r\le3$
-Rio's constants are sharp and we give a quantitative remainder.
-Equality in the unrestricted comparison requires identical laws.
+For real orders $1<r<2$ and $2<r<3$ we prove sharpness of
+Rio's constants in the comparison of $W_r^r$ with $\zeta_r$ on
+the line. A quantitative remainder holds throughout $1<r\le3$.
 In order two we express the test distance as a maximum involving
 three squared Wasserstein distances. We find its minimum and
 supremum for prescribed variances and transport cost.
@@ -87,26 +85,23 @@ by $|z|^k/k!$. Put
  K_k=4^m m!.
 \]
 
-\begin{theorem}\label{thm:ideal}
-If the moments through order $m$ agree, then
+Rio \cite[Theorem~3.1 and Proposition~3.1]{Rio} proved a comparison
+for every real order greater than one. For integer orders, Zhang
+and Zhao \cite[Theorem~1]{ZZ} proved that when the moments through
+order $m$ agree,
 \begin{equation}\label{eq:ideal}
- W_k^k\le K_k\zeta_k .
+ W_k^k\le K_k\zeta_k ,
 \end{equation}
-The constant is optimal even for empirical laws of equal sample size
-supported in any prescribed interval of positive length. Equality
-holds only for $\mu=\nu$.
-\end{theorem}
-
-Rio \cite[Theorem~3.1 and Proposition~3.1]{Rio} proved an inequality
-of this form for every real order greater than one. His bounds give
-$4$ and $32$ in orders two and three. Bo{\l}botowski and
-Bouchitt\'e \cite[Theorem~3.1]{BB} proved optimality and nonattainment
-in order two. Theorem~\ref{thm:ideal} gives optimality and nonattainment
-also in order three. From order four on, the constant improves the
-bound of \cite[Proposition~3.1]{Rio}. Indeed, that bound exceeds
-$E_m=\sqrt{\pi m}(\pi m/\sqrt{\mathrm e})^m$.
-We have $E_3>384$ and $E_{m+1}/E_m>4(m+1)$ for $m\ge3$,
-since $\pi(1+1/m)^m\ge64\pi/27>4\sqrt{\mathrm e}$.
+with sharp constant and equality only for identical laws.
+The cases $k=2,3$ have Rio's constants $4,32$. For $k=2$,
+Bo{\l}botowski and Bouchitt\'e \cite[Theorem~3.1]{BB}
+proved sharpness and strictness in every dimension.
+The empirical form of \eqref{eq:ideal} is also sharp. Indeed,
+taking rational spacings in the two-cluster construction of
+\cite[Section~4]{ZZ} gives rational weights by the Vandermonde
+system. Clearing denominators gives equal sample sizes.
+We use $K_k$ as a benchmark for the two constrained comparisons
+below.
 
 \subsection{Real orders up to three}
 Let $1<r\le3$ and write $r=j+\alpha$ with $j\in\{1,2\}$ and
@@ -130,11 +125,11 @@ Set
 \end{equation}
 
 \begin{theorem}\label{thm:real}
-Suppose the moments through order $j$ agree. Then $K_r$ is the
-best constant in $W_r^r\le K_r\zeta_r$, even for empirical laws
-of equal sample size in any interval of positive length.
-More precisely, for a nondecreasing $\theta:\R\to[0,1]$ and
-$c\in\R$, put
+Suppose the moments through order $j$ agree. For $1<r<2$ or
+$2<r<3$, the constant $K_r$ in $W_r^r\le K_r\zeta_r$ is optimal
+even for empirical laws of equal sample size in any interval
+of positive length. For all $1<r\le3$, let
+$\theta:\R\to[0,1]$ be nondecreasing and $c\in\R$. Put
 \[
  A=\E\big[|y-x|^{r-1}|\theta(y)-\theta(x)|\big],\qquad
  M_c=\E\big[|\theta(x)-c|^r+|\theta(y)-c|^r\big].
@@ -156,7 +151,8 @@ In all cases $W_r^r<K_r\zeta_r$ for distinct laws.
 \end{theorem}
 
 Rio \cite[Theorem~3.1]{Rio} gives the upper bounds
-\eqref{eq:realk}. We prove sharpness on the two open ranges by
+\eqref{eq:realk}. At $r=2,3$ sharpness follows from
+\cite[Theorem~1]{ZZ}. We prove sharpness on the two open ranges by
 repeating a short pattern of atoms and estimating the two ends of
 the resulting array. In particular the optimal constant jumps from
 $4$ to a right limit of $8$ at order two, where the number of
@@ -220,8 +216,13 @@ they read
  \frac{Vw}{4V-w}\le\zeta_2<\frac{\sqrt{w(4V-w)}}{2}.
 \]
 The lower example in this case is the pair in
-\cite[Example~3.2]{BB}. The proof of \eqref{eq:quadid} interpolates
-the derivative of a test at the midpoints of the increasing coupling.
+\cite[Example~3.2]{BB}. Theorem~\ref{thm:quadid} is related to
+the Hessian duality of Bo{\l}botowski and Bouchitt\'e \cite{BBH}.
+Their three-point formulation \cite[Theorem~2.3]{BB} uses a
+common martingale extension of the two laws. Here the two
+auxiliary laws in \eqref{eq:quadid} are unconstrained.
+Section~\ref{sec:quadratic} gives a direct proof on the line by
+interpolating the derivative at the midpoints of the increasing coupling.
 
 \subsection{Higher convex orders}
 There is a different constant when all the truncated moments point
@@ -361,8 +362,9 @@ positive-order derivatives through $m$ vanish at the two ends.
 For sorted samples, the convex hulls of maximal runs of moves
 in one direction have disjoint interiors. On each such interval all other
 parts contribute to $H$ only through a polynomial of degree less
-than $m$. We interpolate at the zeros of a Chebyshev polynomial
-to control $\int|H|$. Under a sign constraint we use a positive
+than $m$. As in Zhang and Zhao \cite[Lemma~3 and Section~3]{ZZ},
+interpolation at Chebyshev nodes controls $\int|H|$.
+Under a sign constraint we use a positive
 quadrature rule whose nodes depend on the direction of transport.
 This proves both upper bounds locally, without matched moments.
 We then prescribe the polynomial on a gap between two clusters
@@ -385,6 +387,9 @@ derivative determines the scale required for all its derivatives.
 
 We record the normalizations that enter the proof. Expectations
 involving $x,y$ are with respect to a single uniform rank $u\in(0,1)$.
+The absolute area identity in \eqref{eq:area} is
+\cite[Theorem~4.2(a), (4.20)]{MS} with $s=k$ and a factor $m!$
+in the definition of $H$.
 
 \begin{lemma}\label{lem:quantile}
 For every pair of laws as above,
@@ -433,6 +438,10 @@ $g$ the integral term is a $k$-fold primitive based at zero and belongs
 to $\T_k$. Hence $m!\Delta f=\int Hg$, and $g=\sgn H$ attains
 the second identity.
 \end{proof}
+
+For $\mu\preceq_k\nu$ the function $H$ is nonnegative.
+The two integrals in \eqref{eq:area} then coincide, so
+$\Delta p_k=k!\zeta_k$, as in \cite[Theorem~4.2(b)]{MS}.
 
 \section{Two polynomial minima}\label{sec:poly}
 
@@ -554,6 +563,11 @@ Put
  q(v,w)=\frac{(w-v)_+^k}{A_m}+\frac{(v-w)_+^k}{B_m}.
 \]
 
+The absolute estimate below is the clipped form of the interpolation
+bound in \cite[Lemma~3 and Section~3]{ZZ}, with the polynomial
+correction left explicit. The sign constraint leads to a different
+pair of directional constants.
+
 \begin{proposition}\label{prop:local}
 For any $L<U$ and $Q\in\mathcal P_{m-1}$,
 \begin{align}
@@ -643,13 +657,16 @@ $\|H_n-H\|_{\infty,I}$ to $Q$ before passing to the limit.
 
 Take $Q=0$ and exhaust $\R$ by compact intervals. The costs are
 dominated by $|y-x|^k$ and \eqref{eq:area} applies when the moments
-match. This proves \eqref{eq:ideal} and \eqref{eq:direction}.
-Since $B_m\le A_m$, it also gives \eqref{eq:symmetric}.
+match. Thus \eqref{eq:localpos} gives \eqref{eq:direction} and,
+since $B_m\le A_m$, also \eqref{eq:symmetric}.
 
 \section{Two clusters of atoms}\label{sec:sharp}
 
-We next show that the polynomial minima above are actual obstructions
-to smaller transport constants. For a finitely supported signed measure $\lambda$
+Zhang and Zhao \cite[Section~4]{ZZ} use two clusters to realize
+the absolute polynomial minimum. For the directional bounds we
+need to prescribe a polynomial on the gap while keeping the
+truncated-moment difference nonnegative even inside the clusters.
+For a finitely supported signed measure $\lambda$
 of mass zero set $H_\lambda(t)=\int(z-t)_+^m\dd\lambda(z)$. We will
 use its positive and negative parts without normalizing until the
 last step. All integrals of costs with respect to matched ranks
@@ -714,8 +731,9 @@ unit interval only $j=m$ can contribute, and its weight is
 eventually positive.
 \end{proof}
 
-\begin{proof}[Sharpness in Theorems~\ref{thm:ideal} and~\ref{thm:order}]
-Split $\lambda_N$ into positive and negative parts of common mass
+\begin{proof}[Sharpness in Theorem~\ref{thm:order}]
+Split $\lambda_N$ from Lemma~\ref{lem:clusters} into positive
+and negative parts of common mass
 $M_N$, taking $\nu_N$ from the positive and $\mu_N$ from the negative
 part by division by $M_N$. A net unit of mass in the right cluster
 forces at least one unit before normalization to cross the gap of
@@ -723,9 +741,6 @@ length one, in direction $\delta=(-1)^m\sigma$. In particular,
 \[
  M_N\E\big[(\delta(y-x))_+^k\big]\ge1 .
 \]
-For $V=\Pi$, which has rational coefficients, we have
-$m!M_N\zeta_k=\int|H_{\lambda_N}|\to4^{-m}$.
-This proves sharpness in \eqref{eq:ideal}.
 
 To prescribe either direction, take $\sigma=(-1)^m\delta$ and
 $V=R+\eta$ with $R$ from Lemma~\ref{lem:pos} and a positive rational
@@ -742,17 +757,11 @@ preserve all ratios, by moment matching and \eqref{eq:area}. The
 integer masses give equal-size empirical samples.
 \end{proof}
 
-\section{Equality on the line}\label{sec:strict}
+\section{Strictness under higher convex order}\label{sec:strict}
 
-We prove strictness for arbitrary laws. In this section use either
-of the following pairs of functions, under the assumptions in the last column.
-\[
-\begin{array}{ccl}
- \chi(v,w)=4^{-m}|w-v|^k,& \Phi=|H|, &m\ge1,\\[2pt]
- \chi(v,w)=q(v,w)/k,& \Phi=H, &m\ge2,\quad H\ge0.
-\end{array}
-\]
-Assume throughout that the moments match through order $m$.
+Assume $\mu\preceq_k\nu$ and $m\ge2$. We adapt the interval
+decomposition of \cite[Section~3]{ZZ} to the one-sided polynomial
+minimum. Put $\chi(v,w)=q(v,w)/k$ and $\Phi=H$.
 Proposition~\ref{prop:local} gives
 $\E\chi(x_I,y_I)\le\int_I\Phi$ on every interval, allowing
 infinite ends by limits. Call $t$ a \emph{cut} if the probability
@@ -788,17 +797,16 @@ pair has an endpoint in $(a,b)$ it lies in the same run as that
 spanning pair, since the hulls have disjoint interiors. Thus its
 individual interval can be extended on one side by $e=e(v,w)$
 inside its hull $J$. We can improve the last bound for this pair in
-\eqref{eq:runabs} or \eqref{eq:runpos}. In fact, the residual $r_i$
+\eqref{eq:runpos}. In fact, the residual $r_i$
 is a polynomial on its own interval. Continuing this polynomial to
 the added strip changes the actual residual there by at most $e^m$,
 as is seen from the two truncated powers in \eqref{eq:step}.
 
-In the absolute case, apply the monic bound on the enlarged interval
-and allow an integral error $e^{m+1}$. In the ordered case, add
-$e^m$ to the continued polynomial to ensure nonnegativity and allow
-an error $2(d+e)e^m$. Both errors are at most $cd^m e$ by
-$e\le cd/8$, using $m\ge2$ in the second case. Each original bound
-has the form $\gamma d^k$ with $\gamma\ge c$. Since
+Add $e^m$ to the continued polynomial to ensure nonnegativity on
+the enlarged interval. By Lemma~\ref{lem:pos} the new lower
+bound is $\gamma(d+e)^k$, where $\gamma\ge c$ is the coefficient
+of the original bound $\gamma d^k$. The integral error is at most
+$2(d+e)e^m\le cd^m e$, since $e\le cd/8$ and $m\ge2$. Since
 $(d+e)^k\ge d^k+2d^m e$, the net improvement is at least
 $cd^m e$. This argument works with the same additive polynomial
 as in Proposition~\ref{prop:local}.
@@ -823,8 +831,8 @@ $p>0$ of identical moves, with direction $\delta$, and
  H=pV\quad\text{on }[L,U],
  \qquad [t^m]V=(-1)^m\delta,\quad\deg V=m .
 \]
-The polynomial $V$ attains the corresponding minimum of
-Lemma~\ref{lem:abs} or~\ref{lem:pos} after rescaling to $[L,U]$.
+The polynomial $V$ attains the one-sided minimum of
+Lemma~\ref{lem:pos} after rescaling to $[L,U]$.
 \end{lemma}
 
 \begin{proof}
@@ -848,7 +856,8 @@ exactly the claimed polynomial minimum.
 
 \begin{proof}[Strictness in Theorem~\ref{thm:order}]
 Suppose there is equality in \eqref{eq:direction} and $m\ge2$.
-A downward move would give $\sigma=(-1)^{m+1}$. For this sign at
+By Lemma~\ref{lem:component}, a downward move would give
+$\sigma=(-1)^{m+1}$. For this sign at
 least one endpoint is a node in \eqref{eq:choices}. On the
 corresponding component, equality forces $V$ to vanish at every
 node. Interior zeros have multiplicity at least two. Also $H$ is
@@ -858,26 +867,6 @@ and contributes multiplicity at least two. The count exceeds $m$.
 Consequently there are almost surely no downward moves, and equality
 of means forces $x=y$ almost everywhere. Equality in
 \eqref{eq:symmetric} implies equality in \eqref{eq:direction}.
-\end{proof}
-
-\begin{proof}[Strictness in Theorem~\ref{thm:ideal}]
-Suppose there is equality and there is positive probability of
-movement. On each component described in Lemma~\ref{lem:component},
-equality in \eqref{eq:mono} forces $V$ to be the rescaled $\Pi$
-up to sign. Indeed, equality holds against the sign of that
-polynomial, so $V$ vanishes at all its sign changes. In particular
-\begin{equation}\label{eq:equalends}
- |H(L)|=|H(U)|>0,\qquad H\text{ has a zero in }(L,U).
-\end{equation}
-The function $H$ is continuous and tends to zero at $+\infty$ by
-dominated convergence. For some $\alpha>0$ there is therefore a
-rightmost cut $t$ with $|H(t)|\ge\alpha$. Choose $b>t$ such that
-$H$ has no zeros on $[t,b]$. A second cut $z\in(t,b]$ would make
-the local inequality an equality on $[t,z]$ by additivity.
-Its integral is positive, so a moving pair lies in $[t,z]$,
-contrary to \eqref{eq:equalends}. Hence $b$ is not a cut and the
-component containing it has left end $t$. Its right end is a cut
-farther right with the same value of $|H|$, again a contradiction.
 \end{proof}
 
 \section{Real orders between one and three}\label{sec:real}
@@ -1331,7 +1320,6 @@ Its limit is constant on the two half-lines and satisfies
 \eqref{eq:each} for every pair in $\Gamma$.
 \end{proof}
 
-
 \section{Flat tests and bounded derivatives}\label{sec:profiles}
 
 For $D,s,c>0$ consider a function $F\in\T_k(s)$ which is constant
@@ -1342,6 +1330,10 @@ has
 \end{equation}
 We call this a flat test on $[0,D]$. First we find the best
 increment constant on $[0,1]$ when $s=1$.
+
+The subinterval estimate in \cite[Lemma~3]{ZZ} gives the increment
+bound below after identifying the interpolating residual. We include
+the argument to fix the normalization and verify the endpoint conditions.
 
 \begin{proposition}\label{prop:bob}
 The greatest $c$ in \eqref{eq:increment} for $D=s=1$ is $1/K_k$.
@@ -1533,8 +1525,8 @@ $\mathrm e<11/4$. Together with \eqref{eq:rho} this proves the claim.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:critical}]
-Since $\zetas\le\zeta_k$, the empirical examples of
-Theorem~\ref{thm:ideal} give $C_k(D,s)\ge K_k$ at every scale.
+Since $\zetas\le\zeta_k$, sharpness on bounded intervals in
+\cite[Theorem~1]{ZZ} gives $C_k(D,s)\ge K_k$ at every scale.
 By \eqref{eq:S} and Lemma~\ref{lem:layers}, the function $F$ in
 \eqref{eq:flat} belongs to $\T_k(\rho_k)$. Hence $D^k F(z/D)$
 works at scale $\rho_kD$ with increment constant $1/K_k$ on
@@ -1671,7 +1663,8 @@ scale $R$ with $\Delta p>W_k^k/K_k$. We have
  \int_{-1}^D|H|\dd t>4^{-m}W_k^k .
 \end{equation}
 Indeed, if the moments match then $H$ vanishes outside $[0,D]$ and
-Theorem~\ref{thm:ideal} applies. Otherwise $H$ is a nonzero
+strictness in \cite[Theorem~1]{ZZ} gives \eqref{eq:extra} by
+\eqref{eq:area}. Otherwise $H$ is a nonzero
 polynomial on $[-1,0]$ and \eqref{eq:localabs} applies on $[0,D]$.
 
 Start with $g=\sgn H$ on $[-1,D)$. Perform the following
@@ -1757,7 +1750,9 @@ division by $(D/s)^m$ gives the asymptotic equivalent.
 \clearpage
 \section{Formal verification}\label{sec:formal}
 
-The file \lean{SharpTransport.lean} uses Lean~4.24.0 and Mathlib.
+The file
+\href{https://github.com/mathinfty/wasserstein-zolotarev/blob/main/lean/SharpTransport.lean}%
+{\lean{SharpTransport.lean}} uses Lean~4.24.0 and Mathlib.
 Names below are relative to \lean{SharpTransport.Bounds}. In the
 second group prepend \lean{Fractional.} and read the Lean parameter
 $m$ as $j$ in $r=j+\alpha$. Elsewhere $m=k-1$. The definitions
@@ -1774,7 +1769,7 @@ Statement & Lean declarations\\
 \midrule
 Lemma~\ref{lem:quantile} & \lean{optimal_cost}, \lean{law_area}, \lean{maximal_difference}\\
 Proposition~\ref{prop:local} & \lean{absolute_law_polynomial}, \lean{positive_law_polynomial}\\
-Theorem~\ref{thm:ideal} & \lean{sharp_rio}, \lean{strict_rio}, \lean{empirical_ideal_best}\\
+Integer comparison \cite{ZZ} & \lean{sharp_rio}, \lean{strict_rio}, \lean{empirical_ideal_best}\\
 Theorem~\ref{thm:order}, \eqref{eq:direction} & \lean{positive_law}, \lean{strict_positive_law}, \lean{directional_best}\\
 Theorem~\ref{thm:order}, \eqref{eq:symmetric} & \lean{sharp_ordered}, \lean{strict_ordered}\\
 Ordered examples & \lean{empirical_directional_best}, \lean{empirical_ordered_equality}\\
@@ -1852,6 +1847,12 @@ Springer, Cham, 2026, 259--312.
 We use the numbering in the
 \href{https://www-users.cse.umn.edu/~bobko001/preprints/Fourier.for.Zolotarev-type.distance.5.pdf}{authors' preprint}.
 
+\bibitem{BBH}
+K.~Bo{\l}botowski and G.~Bouchitt\'e,
+\emph{Kantorovich--Rubinstein duality theory for the Hessian},
+Duke Math. J. \textbf{175} (2026), 2025--2079.
+\href{https://doi.org/10.1215/00127094-2025-0065}{doi:10.1215/00127094-2025-0065}.
+
 \bibitem{BB}
 K.~Bo{\l}botowski and G.~Bouchitt\'e,
 \emph{Sharp inequalities between Zolotarev and Wasserstein distances
@@ -1859,7 +1860,7 @@ in $\mathcal P_2(\R^d)$},
 Probab. Theory Relat. Fields \textbf{196} (2026), 3139--3155.
 \href{https://doi.org/10.1007/s00440-026-01527-4}{doi:10.1007/s00440-026-01527-4}.
 We use the numbering in
-\href{https://arxiv.org/abs/2511.00232}{arXiv:2511.00232}.
+\href{https://arxiv.org/abs/2511.00232v1}{arXiv:2511.00232v1}.
 
 \bibitem{BV}
 M.~V.~Boutsikas and E.~Vaggelatou,
@@ -1893,6 +1894,12 @@ functions defined on a Hilbert space},
 Geom. Funct. Anal. \textbf{19} (2009), 1101--1118.
 \href{https://doi.org/10.1007/s00039-009-0027-1}{doi:10.1007/s00039-009-0027-1}.
 
+\bibitem{MS}
+L.~Mattner and I.~Shevtsova,
+\emph{An optimal Berry--Esseen type theorem for integrals of smooth functions},
+ALEA Lat. Am. J. Probab. Math. Stat. \textbf{16} (2019), 487--530.
+\href{https://doi.org/10.30757/ALEA.v16-19}{doi:10.30757/ALEA.v16-19}.
+
 \bibitem{Mot}
 V.~P.~Motornyi,
 \emph{On the best quadrature formula of the form
@@ -1916,6 +1923,14 @@ control problem}, Israel J. Math. \textbf{10} (1971), 261--274.
 V.~Strassen, \emph{The existence of probability measures with given
 marginals}, Ann. Math. Statist. \textbf{36} (1965), 423--439.
 \href{https://doi.org/10.1214/aoms/1177700153}{doi:10.1214/aoms/1177700153}.
+
+\bibitem{ZZ}
+K.~Zhang and M.~Zhao, \emph{Sharp constants and support thresholds
+in Rio's inequality on the line}, research note, 16 December 2026.
+\href{https://github.com/xarryzero/information-retention/blob/da3acb76c56e7fb546185c63726e61e9eb8cbbb3/papers/04-RioInequality/Note.pdf}%
+{Note 04} in \emph{Which Information Is Worth Retaining?
+45 Research Notes in Mathematics and Astrophysics},
+\href{https://doi.org/10.5281/zenodo.25304877}{doi:10.5281/zenodo.25304877}.
 
 \end{thebibliography}
 \end{document}

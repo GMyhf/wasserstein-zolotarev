@@ -2,22 +2,18 @@
 
 **Zhijun Yin**
 
-[Paper](papers/sharp-transport.pdf) · [LaTeX](papers/sharp-transport.tex) · [Integer orders](lean/SharpTransport.lean#L6581) · [Quadratic bounds](lean/SharpTransport.lean#L24060) · [Verification reports](audit)
+[Paper](papers/sharp-transport.pdf) · [LaTeX](papers/sharp-transport.tex) · [References (BibTeX)](papers/references.bib) · [Real orders](lean/SharpTransport.lean#L20802) · [Quadratic bounds](lean/SharpTransport.lean#L24060) · [Verification reports](audit)
 
-For probability measures on the real line with finite absolute moments of integer order $k\ge 2$ and matching moments through order $k-1$, the sharp inequality is
+This preprint studies sharp inequalities on the real line for nonintegral orders, quantitative remainders, quadratic transport with prescribed moments, higher convex orders and test functions with bounded derivatives.
 
-$$
-W_k^k \le 4^{k-1}(k-1)!\,\zeta_k.
-$$
+For integer orders, [Zhang and Zhao, Theorem 1](https://github.com/xarryzero/information-retention/blob/da3acb76c56e7fb546185c63726e61e9eb8cbbb3/papers/04-RioInequality/Note.pdf) established the sharp constant and the equality condition in Rio's inequality. The paper cites their result and describes how rational spacings in their construction give equal-size empirical laws. The accompanying Lean source includes a proof of the integer comparison.
 
-Here $\zeta_k$ uses functions whose derivative of order $k-1$ is $1$-Lipschitz. Equality requires identical laws. The optimal constant is unchanged if both laws are empirical, have the same sample size and lie in any prescribed interval of positive length.
+## Results
 
-## Further results
-
-- For real orders $1<r\le 3$, the bounds of [Rio](https://doi.org/10.1214/08-AIHP187) are sharp. Section 7 gives quantitative remainders and finite examples. For the quadratic comparison with no prescribed variances, see also [Bołbotowski and Bouchitté](https://doi.org/10.1007/s00440-026-01527-4).
+- For $1<r<2$ and $2<r<3$, the constants of [Rio](https://doi.org/10.1214/08-AIHP187) are sharp. Section 7 gives quantitative remainders for all $1<r\le 3$ and finite examples. For the quadratic comparison with no prescribed variances, see also [Bołbotowski and Bouchitté](https://doi.org/10.1007/s00440-026-01527-4).
 - For equal means and finite second moments, Section 8 expresses $4\zeta_2$ as an attained maximum involving three squared Wasserstein distances. A separate result gives the minimum and supremum of $\zeta_2$ for fixed variances and squared transport cost. In the nondegenerate case the minimum is attained by two-point laws, and three-point laws approach the unattained supremum while preserving all three data.
-- Under the $k$-convex order, Theorem 1.5 gives optimal constants for the two directions of quantile motion. The constants differ for odd $k$.
-- For [Bobkov's modified distance](https://www-users.cse.umn.edu/~bobko001/preprints/Zolotarev-type.distances.2.pdf), Theorems 1.6–1.9 identify the exact derivative scale at which the integer constant applies without matching moments. They give the best constant at every scale in orders two and three, and its small-scale equivalent at every integer order.
+- Under the $k$-convex order, Theorem 1.4 gives optimal constants for the two directions of quantile motion. The constants differ for odd $k$.
+- For [Bobkov's modified distance](https://www-users.cse.umn.edu/~bobko001/preprints/Zolotarev-type.distances.2.pdf), Theorems 1.5–1.8 identify the exact derivative scale at which the integer constant applies without matching moments. They give the best constant at every scale in orders two and three, and its small-scale equivalent at every integer order.
 
 This manuscript is a preprint. Run `sha256sum -c SHA256SUMS` from the repository root to check the distributed files before rebuilding.
 
@@ -51,11 +47,11 @@ All declarations below are in `SharpTransport.Bounds` or its subnamespaces. The 
 | An optimal ideal test | [`maximal_difference`](lean/SharpTransport.lean#L6450) |
 | Local absolute bound with a polynomial correction | [`absolute_law_polynomial`](lean/SharpTransport.lean#L15375) |
 | Local one-sided bound with a polynomial correction | [`positive_law_polynomial`](lean/SharpTransport.lean#L15362) |
-| Theorem 1.1. Best integer constant | [`sharp_rio`](lean/SharpTransport.lean#L6581) |
-| Theorem 1.1. Strictness | [`strict_rio`](lean/SharpTransport.lean#L9897) |
+| Zhang–Zhao, Theorem 1, best integer constant | [`sharp_rio`](lean/SharpTransport.lean#L6581) |
+| Zhang–Zhao, Theorem 1, strictness | [`strict_rio`](lean/SharpTransport.lean#L9897) |
 | Sharpness on equal-size empirical samples | [`empirical_ideal_best`](lean/SharpTransport.lean#L15420) |
-| Theorem 1.2. Best constant for $1<r\le 2$ | [`low_sharp`](lean/SharpTransport.lean#L20802) |
-| Theorem 1.2. Best constant for $2<r\le 3$ | [`high_sharp`](lean/SharpTransport.lean#L20813) |
+| Theorem 1.1, sharpness for $1<r<2$ | [`low_sharp`](lean/SharpTransport.lean#L20802) |
+| Theorem 1.1, sharpness for $2<r<3$ | [`high_sharp`](lean/SharpTransport.lean#L20813) |
 | Strictness in the lower range | [`low_strict`](lean/SharpTransport.lean#L20824) |
 | Strictness in the upper range | [`high_strict`](lean/SharpTransport.lean#L20832) |
 | Alternating unit moves | [`low_estimate`](lean/SharpTransport.lean#L18294) |
@@ -66,35 +62,35 @@ All declarations below are in `SharpTransport.Bounds` or its subnamespaces. The 
 | Quantitative remainder | [`center_deficit`](lean/SharpTransport.lean#L21799) |
 | Quadratic remainder | [`quadratic_deficit`](lean/SharpTransport.lean#L22121) |
 | Denominator after centering | [`quadraticRate_eq`](lean/SharpTransport.lean#L22068) |
-| Theorem 1.3. Maximum over two auxiliary laws | [`quad_identity`](lean/SharpTransport.lean#L22634) |
+| Theorem 1.2. Maximum over two auxiliary laws | [`quad_identity`](lean/SharpTransport.lean#L22634) |
 | Attainment in the variational formula | [`quad_attain`](lean/SharpTransport.lean#L22571) |
 | Three prescribed data in quantile form | [`prescribed_iff`](lean/SharpTransport.lean#L23949) |
-| Theorem 1.4. Minimum, supremum and strictness | [`sharp_envelopes`](lean/SharpTransport.lean#L24060) |
-| Theorem 1.4. Boundary case | [`boundary_envelope`](lean/SharpTransport.lean#L24070) |
+| Theorem 1.3. Minimum, supremum and strictness | [`sharp_envelopes`](lean/SharpTransport.lean#L24060) |
+| Theorem 1.3. Boundary case | [`boundary_envelope`](lean/SharpTransport.lean#L24070) |
 | Two-point example for the minimum | [`binary_bound`](lean/SharpTransport.lean#L23419) |
 | Three-point examples for the supremum | [`rare_bound`](lean/SharpTransport.lean#L23785) |
-| Theorem 1.5. Higher convex order | [`sharp_ordered`](lean/SharpTransport.lean#L6589) |
+| Theorem 1.4. Higher convex order | [`sharp_ordered`](lean/SharpTransport.lean#L6589) |
 | Strictness under higher convex order | [`strict_ordered`](lean/SharpTransport.lean#L9921) |
 | Directional comparison | [`positive_law`](lean/SharpTransport.lean#L4144) |
 | Strictness of the directional comparison | [`strict_positive_law`](lean/SharpTransport.lean#L9866) |
 | Best directional constants | [`directional_best`](lean/SharpTransport.lean#L5283) |
 | Directional examples on an interval | [`empirical_directional_best`](lean/SharpTransport.lean#L15530) |
 | Equality example in order two | [`empirical_ordered_equality`](lean/SharpTransport.lean#L15449) |
-| Theorem 1.6. Critical scale | [`critical_iff`](lean/SharpTransport.lean#L15302) |
+| Theorem 1.5. Critical scale | [`critical_iff`](lean/SharpTransport.lean#L15302) |
 | Optimality at and above the threshold | [`critical_optimum`](lean/SharpTransport.lean#L15309) |
 | Strictness at and above the threshold | [`strict_critical`](lean/SharpTransport.lean#L14546) |
-| Theorem 1.7. Every scale in order two | [`sharp_cap_one`](lean/SharpTransport.lean#L12949) |
+| Theorem 1.6. Every scale in order two | [`sharp_cap_one`](lean/SharpTransport.lean#L12949) |
 | Strictness in order two | [`strict_cap_one`](lean/SharpTransport.lean#L12937) |
-| Theorem 1.7. Every scale in order three | [`sharp_cap_two`](lean/SharpTransport.lean#L12976) |
+| Theorem 1.6. Every scale in order three | [`sharp_cap_two`](lean/SharpTransport.lean#L12976) |
 | Strictness in order three | [`strict_cap_two`](lean/SharpTransport.lean#L12943) |
 | Least constant at an arbitrary scale | [`best_least`](lean/SharpTransport.lean#L16943) |
 | Reduction to the unit interval | [`best_unit`](lean/SharpTransport.lean#L17832) |
-| Theorem 1.8. Strictness at every scale | [`strict_best`](lean/SharpTransport.lean#L17246) |
+| Theorem 1.7. Strictness at every scale | [`strict_best`](lean/SharpTransport.lean#L17246) |
 | Concavity of the reciprocal | [`best_concave`](lean/SharpTransport.lean#L17071) |
 | Strict decrease up to the critical scale | [`best_strict`](lean/SharpTransport.lean#L17146) |
 | Bounds for small scales | [`small_bounds`](lean/SharpTransport.lean#L17728) |
 | Asymptotic equivalent at zero | [`small_limit`](lean/SharpTransport.lean#L17748) |
-| Theorem 1.9. Dual characterization by flat tests | [`valid_iff_flat`](lean/SharpTransport.lean#L16498) |
+| Theorem 1.8. Dual characterization by flat tests | [`valid_iff_flat`](lean/SharpTransport.lean#L16498) |
 | Optimal uniform increment for a flat test | [`bobkov_isGreatest`](lean/SharpTransport.lean#L7006) |
 | Pasting tests on disjoint intervals | [`valid_of_profile`](lean/SharpTransport.lean#L17303) |
 
