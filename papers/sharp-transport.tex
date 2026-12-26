@@ -240,7 +240,7 @@ in the same direction. Return to $k=m+1$ and write
 We use $\mu\preceq_k\nu$ for the $k$-convex order, in its
 truncated-moment formulation \cite[Theorem~3.2]{DLS}. Thus the moments
 through order $m$ agree and $H\ge0$ everywhere. In this case
-$k!\zeta_k=\Delta p_k$ \cite[Theorem~4]{BV}. We recall the short
+$k!\zeta_k=\Delta p_k$ \cite[preprint, Theorem~4, (3)]{BV}. We recall the short
 argument in Section~\ref{sec:duality}.
 
 \begin{theorem}\label{thm:order}
@@ -262,8 +262,9 @@ For $k\ge3$ both inequalities are strict if $\mu\ne\nu$.
 
 For example, in order three the denominators are $4$ and $2$.
 In order two both are $1$. The bound then follows from the existence
-of a martingale coupling \cite[Theorem~8]{Strassen}, whose
-quadratic cost is $\Delta p_2$.
+of a martingale coupling $\pi$ by Strassen's theorem \cite{Strassen}.
+Since $\E_\pi[Y\mid X]=X$, its quadratic cost is
+$\E_\pi[(Y-X)^2]=\E_\pi[Y^2]-\E_\pi[X^2]=\Delta p_2$.
 Equality holds for $\mu=\delta_0$ and
 $\nu=(\delta_{-1}+\delta_1)/2$. Taking instead a centered two-point
 law $\nu$ with mass $p$ at $1$ and letting $p\downarrow0$ gives
@@ -281,9 +282,9 @@ The derivative bounds hold on all of $\R$. Bobkov
 \cite[Definition~1.1 and Theorem~1.3]{Bobkov} introduced this
 modification and proved that $W_k^k\le 2(8k)^k\zeta_k^{(D)}$ on an
 interval of length $D$. Here the two laws need not have common
-moments. See also Bobkov and Ledoux \cite[Section~4]{BL} for a
-bound at a fixed derivative scale with the dependence on the support
-length explicit up to an order-dependent factor.
+moments. Bobkov and Ledoux \cite[end of Section~4]{BL} record the bound
+$W_k^k\le c_k\max\{1,D^{k-1}\}\zeta_k^{(1)}$, where $c_k$
+depends only on the order.
 
 Let $C_k(D,s)$ be the least constant in $W_k^k\le C\zetas$ for laws
 supported on a fixed closed interval of length $D>0$. It depends
@@ -1002,8 +1003,9 @@ $0<\alpha<1$. As in Section~\ref{sec:sharp}, we work with
 unnormalized masses, since both quantities scale in the same way.
 The reflection estimates below are related to periodic quadrature
 for classes with a prescribed modulus of continuity. Compare the
-periodic extremal functions of Motornyi \cite[Section~5]{Mot}.
-Here the test need not be periodic. We keep track of the two ends
+periodic construction for odd derivative order in
+Motornyi \cite[Section~5]{Mot}. We use no periodic quadrature
+theorem. Here the test need not be periodic. We keep track of the two ends
 before passing to the limit.
 
 For $j=1$ and $i=0,\ldots,n-1$, move one unit from $2i$ and one
@@ -1109,8 +1111,8 @@ evaluated at a common point $s$, give
  &\le f'(y)(y-s)-f'(x)(x-s)+\tfrac12\big((y-s)^2+(x-s)^2\big)\\
  &=\tfrac12\big((a-s)^2+(b-s)^2-(a-x)^2-(b-y)^2\big).
 \end{align*}
-This is the three-point estimate of Le Gruyer \cite{LeGruyer} in the form used in
-\cite[(2.7)]{BB}. Minimize in $s$ at $(a+b)/2$ and integrate to
+This is the three-point inequality in \cite[(2.7)]{BB},
+attributed there to Le Gruyer \cite{LeGruyer}. Minimize in $s$ at $(a+b)/2$ and integrate to
 obtain $4\zeta_2\le J(a,b)$. This also proves attainment.
 
 \subsection{Bounds with three fixed data}
@@ -1381,7 +1383,7 @@ Its knots are the shifted extrema of the Chebyshev polynomial
 of the first kind of degree $k$, and its $(k-1)$st derivative
 alternates between $1$ and $-1$ on the successive pieces.
 The endpoint extremum goes back to Louboutin, as described by
-de~Boor \cite[Section~8]{deBoor}. For transport we need the
+de~Boor \cite[Section~8, p.~17 of the emended version]{deBoor}. For transport we need the
 simultaneous lower bound on the increments over all subintervals.
 
 Proposition~\ref{prop:bob} gives the optimal increment constant for
@@ -1392,7 +1394,7 @@ $|F^{(m)}(v)-F^{(m)}(u)|\le v-u$ for $u\le v$, consistent with the
 sentence following (6.2) and with the test class in Definition~1.1
 there. With this convention the functions in Definition~6.1 extend
 by constants at the ends, and restriction gives the converse.
-For comparison, \cite[Lemma~6.2 and Proposition~7.3]{Bobkov} give
+For comparison, \cite[Lemmas~6.2 and~9.1 and Proposition~7.3]{Bobkov} give
 the bounds $(8k)^{-k}$ and $1/k!$.
 
 The next argument uses the pasting construction of Bobkov
@@ -1564,13 +1566,15 @@ are $v_k(\min(z,D-z))$, where
 \]
 The derivatives are zero outside $[0,D]$. At $D=1$ and the
 critical scales these are Rio's functions in
-\cite[(3.6b), (3.6c) and (3.11)]{Rio}. They are also the derivatives
+\cite[(3.6b), (3.6c) and the proof of (3.11)]{Rio}. They are also the derivatives
 of \eqref{eq:flat} in these orders. The corresponding integrated
 profiles are familiar in motion planning. They are obtained by
 successive rectangular averages with lengths $D-a,a$ and
 $D-2b,b,b$, respectively, up to normalization
-\cite[Section~2]{BM}. For the comparison on subintervals we
-use the criterion in \cite[Lemma~7.1]{Bobkov}.
+\cite[Section~2]{BM}. The comparison on subintervals is inspired by
+the proof of \cite[Lemma~7.1]{Bobkov}. Its smoothness hypothesis
+on the auxiliary function need not hold here, so we give a direct
+argument for these piecewise profiles.
 
 For $k=2$ the derivative is bounded by $a$ and $1$-Lipschitz.
 For $k=3$ the second derivative is continuous, bounded in absolute
@@ -1578,11 +1582,14 @@ value by $b$, and piecewise linear with slopes of absolute value
 at most one. Thus the tests satisfy \eqref{eq:modified}. Each $v_k$
 is nondecreasing with $v_k(t)/t^m$ nonincreasing for $t>0$,
 as follows by differentiation on the displayed pieces.
-A positive affine contraction $T$ of $[0,D]$ onto a subinterval,
-of ratio $\lambda$, satisfies
-$\min(Tz,D-Tz)\ge\lambda\min(z,D-z)$. Consequently
-$F'(Tz)\ge\lambda^m F'(z)$ and integration yields
-\eqref{eq:increment} with
+For $0\le x<y\le D$, set $\lambda=(y-x)/D$ and $Tz=x+\lambda z$.
+Then $\min(Tz,D-Tz)\ge\lambda\min(z,D-z)$, so the two
+monotonicity properties give $F'(Tz)\ge\lambda^m F'(z)$. Hence
+\[
+ F(y)-F(x)=\lambda\int_0^D F'(Tz)\,dz
+ \ge\lambda^{m+1}F(D).
+\]
+Since $m+1=k$, this gives \eqref{eq:increment} with
 \[
  c=\frac{F(D)}{D^k}=
  \begin{cases}
@@ -1863,7 +1870,7 @@ C.~de~Boor, \emph{Splines as linear combinations of B-splines.
 A survey}, in \emph{Approximation Theory II},
 G.~G.~Lorentz, C.~K.~Chui and L.~L.~Schumaker (eds.),
 Academic Press, New York, 1976, 1--47.
-\href{https://ftp.cs.wisc.edu/Approx/survey76.pdf}{Emended version, 1986}.
+\href{https://pages.cs.wisc.edu/~deboor/before90readme.html}{Author's index, entry \texttt{survey76} (emended 1986)}.
 
 \bibitem{DLS}
 M.~Denuit, C.~Lef\`evre and M.~Shaked, \emph{The $s$-convex orders
@@ -1889,6 +1896,7 @@ V.~P.~Motornyi,
 $\sum_{k=1}^np_kf(x_k)$ for some classes of differentiable periodic
 functions}, Math. USSR-Izv. \textbf{8} (1974), 591--620.
 \href{https://doi.org/10.1070/IM1974v008n03ABEH002122}{doi:10.1070/IM1974v008n03ABEH002122}.
+\href{https://www.mathnet.ru/eng/im1941}{Math-Net, English text}.
 
 \bibitem{Rio}
 E.~Rio, \emph{Upper bounds for minimal distances in the central limit
